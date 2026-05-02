@@ -1,21 +1,36 @@
-<view class="page safe-bottom">
-  <view class="card hero">
-    <view class="title">{{a.title}}</view>
-    <view class="muted">{{a.desc}}</view>
-    <view class="auth-profile-row">
-      <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
-        <image wx:if="{{avatarTempUrl}}" class="avatar" src="{{avatarTempUrl}}" mode="aspectFill" />
-        <view wx:else class="avatar ph">{{nicknameInitial}}</view>
+<view class="auth-root safe-bottom">
+  <view class="auth-card">
+    <view class="auth-title">{{a.title}}</view>
+    <view class="auth-desc">{{a.desc}}</view>
+
+    <view class="auth-form-label">头像</view>
+    <view class="auth-avatar-wrap">
+      <button class="auth-avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image wx:if="{{avatarTempUrl}}" class="auth-avatar-img" src="{{avatarTempUrl}}" mode="aspectFill" />
+        <view wx:else class="auth-avatar-ph">{{nicknameInitial}}</view>
       </button>
+      <view class="auth-avatar-hint muted">轻点头像可更换</view>
+    </view>
+
+    <view class="auth-form-label">昵称</view>
+    <block wx:for="{{nicknameMountTick}}" wx:key="*this">
       <input
-        class="nickname-input"
+        class="auth-nickname-input"
         type="nickname"
         placeholder="{{a.nicknamePlaceholderRegister}}"
         value="{{draftNickname}}"
         bindinput="onNicknameInput"
+        bindblur="onNicknameBlur"
       />
-    </view>
-    <button class="btn-primary auth-btn" loading="{{loading}}" disabled="{{loading}}" bindtap="onAuthorize">
+    </block>
+
+    <button
+      class="auth-submit-btn"
+      type="warn"
+      loading="{{loading}}"
+      disabled="{{loading}}"
+      bindtap="onAuthorize"
+    >
       {{a.btnAuthorize}}
     </button>
   </view>
