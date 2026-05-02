@@ -1,0 +1,9 @@
+{
+  "desc": "云沐伴行",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

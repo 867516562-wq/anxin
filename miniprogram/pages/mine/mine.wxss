@@ -1,0 +1,576 @@
+/* 页面根容器：确保页面至少占满一屏，并给底部留安全区空间 */
+.page {
+  /* 最小高度为视口高度，内容少时也铺满屏幕 */
+  min-height: 100vh;
+  /* 页面底部留白，避免内容贴底部 */
+  padding-bottom: 32rpx;
+}
+
+/* 头像 + 昵称这一行容器 */
+.profile-row {
+  /* 使用横向弹性布局 */
+  display: flex;
+  /* 头像与昵称区域的水平间距 */
+  gap: 24rpx;
+  /* 垂直方向居中对齐 */
+  align-items: center;
+  /* 与下方“我的编号”区域拉开距离 */
+  margin-bottom: 24rpx;
+}
+
+/* 头像选择按钮（使用 chooseAvatar） */
+.avatar-btn {
+  /* 按钮宽度（头像直径） */
+  width: 120rpx;
+  /* 按钮高度（头像直径） */
+  height: 120rpx;
+  /* 清除默认内边距，避免头像缩小 */
+  padding: 0;
+  /* 清除默认外边距，避免错位 */
+  margin: 0;
+  /* 头像按钮做成圆形 */
+  border-radius: 50%;
+  /* 裁切超出圆形区域的内容 */
+  overflow: hidden;
+  /* 防止在压缩布局时被挤小 */
+  flex-shrink: 0;
+  /* 背景透明，避免白底块 */
+  background: transparent;
+  /* 还原行高，避免文本按钮样式影响高度 */
+  line-height: normal;
+}
+
+/* 去掉小程序 button 默认边框伪元素 */
+.avatar-btn::after {
+  /* 取消默认边框 */
+  border: none;
+}
+
+/* 真实头像图片 */
+.avatar {
+  /* 图片宽度与按钮一致 */
+  width: 120rpx;
+  /* 图片高度与按钮一致 */
+  height: 120rpx;
+  /* 图片自身也保持圆形 */
+  border-radius: 50%;
+  /* 图片加载前占位底色 */
+  background: #eee;
+}
+
+/* 默认头像占位（首字） */
+.avatar.ph {
+  /* 占位宽度与头像一致 */
+  width: 120rpx;
+  /* 占位高度与头像一致 */
+  height: 120rpx;
+  /* 保持圆形 */
+  border-radius: 50%;
+  /* 使用 flex 让首字居中 */
+  display: flex;
+  /* 垂直居中 */
+  align-items: center;
+  /* 水平居中 */
+  justify-content: center;
+  /* 占位背景色 */
+  background: #eee;
+  /* 首字主色 */
+  color: #c62828;
+  /* 首字字号 */
+  font-size: 44rpx;
+  /* 首字字重 */
+  font-weight: 600;
+}
+
+/* 右侧昵称区域容器 */
+.profile-text {
+  /* 占据剩余空间 */
+  flex: 1;
+  /* 允许在窄屏下正确收缩 */
+  min-width: 0;
+}
+
+/* 可点击昵称行 */
+.nick-line {
+  /* 下方留白，给下边框呼吸感 */
+  padding-bottom: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.nick-edit-area {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 昵称文本 */
+.nick-text {
+  /* 昵称字号（较大） */
+  font-size: 36rpx;
+  /* 昵称加粗 */
+  font-weight: 600;
+  /* 设为块级，点击区域更稳定 */
+  display: block;
+}
+
+.id-copy-btn {
+  margin: 0;
+  flex-shrink: 0;
+  font-size: 22rpx !important;
+  line-height: 44rpx !important;
+  height: 44rpx !important;
+  padding: 0 14rpx !important;
+}
+
+.member-summary-row {
+  margin-top: 18rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid #eee;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.member-summary-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.member-plan-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 8rpx;
+}
+
+.member-plan {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #c62828;
+}
+
+.member-rights-icon {
+  width: 30rpx;
+  height: 30rpx;
+  flex-shrink: 0;
+}
+
+.member-exchange-btn {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.member-rights-modal-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx;
+  box-sizing: border-box;
+}
+
+.member-rights-modal {
+  width: 100%;
+  max-width: 640rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-sizing: border-box;
+}
+
+.member-rights-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  margin-bottom: 18rpx;
+  text-align: center;
+  color: #333;
+}
+
+.member-rights-line {
+  font-size: 28rpx;
+  line-height: 1.65;
+  margin-bottom: 10rpx;
+}
+
+.member-rights-close-btn {
+  margin-top: 18rpx;
+}
+
+.nickname-modal-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1250;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx;
+  box-sizing: border-box;
+}
+
+.nickname-modal {
+  width: 100%;
+  max-width: 640rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-sizing: border-box;
+}
+
+.nickname-modal-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  margin-bottom: 18rpx;
+  text-align: center;
+  color: #333;
+}
+
+.nickname-input-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.nickname-input {
+  flex: 1;
+  min-width: 0;
+  height: 72rpx;
+  line-height: 72rpx;
+  padding: 0 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 1rpx solid #ddd;
+  border-radius: 10rpx;
+  box-sizing: border-box;
+}
+
+.nickname-count {
+  min-width: 72rpx;
+  text-align: right;
+  font-size: 24rpx;
+  color: #888;
+}
+
+.nickname-count-over {
+  color: #c62828;
+}
+
+.nickname-actions {
+  margin-top: 22rpx;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12rpx;
+}
+
+.nickname-cancel-btn,
+.nickname-confirm-btn {
+  margin: 0;
+}
+
+/* 通用菜单行（标题 + 右侧内容） */
+.menu-row {
+  /* 横向排版 */
+  display: flex;
+  /* 垂直居中 */
+  align-items: center;
+  /* 两端对齐 */
+  justify-content: space-between;
+  /* 行宽占满父容器 */
+  width: 100%;
+}
+
+/* 菜单主标题 */
+.menu-t {
+  /* 标题字号 */
+  font-size: 32rpx;
+  /* 标题字重 */
+  font-weight: 600;
+  /* 与副标题拉开 */
+  margin-bottom: 6rpx;
+}
+
+/* 菜单描述文本 */
+.menu-desc {
+  /* 使用块级，确保独占一行 */
+  display: block;
+  /* 与标题行拉开 */
+  margin-top: 12rpx;
+  /* 描述字号 */
+  font-size: 26rpx;
+}
+
+/* 通用箭头符号样式 */
+.arrow {
+  /* 箭头颜色 */
+  color: #bbb;
+  /* 箭头字号 */
+  font-size: 40rpx;
+}
+
+/* 积分卡片外观微调 */
+.coin-card {
+  /* 底部内边距，避免最后按钮贴边 */
+  padding-bottom: 8rpx;
+}
+
+/* 每日签到行 */
+.sign-row {
+  /* 横向布局（左文案 + 右按钮） */
+  display: flex;
+  /* 垂直居中 */
+  align-items: center;
+  /* 左右两端对齐 */
+  justify-content: space-between;
+  /* 左右区域间距 */
+  gap: 20rpx;
+  /* 与下方分割线拉开 */
+  padding-bottom: 8rpx;
+}
+
+/* 签到左侧文案容器 */
+.sign-left {
+  /* 占据剩余空间 */
+  flex: 1;
+  /* 允许收缩，避免挤压按钮 */
+  min-width: 0;
+}
+
+/* 每日签到标题 */
+.sign-title {
+  /* 设为块级换行展示 */
+  display: block;
+  /* 标题字号 */
+  font-size: 32rpx;
+  /* 标题字重 */
+  font-weight: 600;
+  /* 与副标题拉开 */
+  margin-bottom: 6rpx;
+}
+
+/* 每日签到副标题 */
+.sign-sub {
+  /* 副标题字号 */
+  font-size: 24rpx;
+}
+
+/* 签到按钮（可点击态） */
+.mine-sign-btn {
+  /* 防止按钮被压缩 */
+  flex-shrink: 0;
+  /* 覆盖默认外边距 */
+  margin: 0 !important;
+  /* 左右内边距 */
+  padding: 0 28rpx !important;
+  /* 按钮最小宽度 */
+  min-width: 120rpx;
+  /* 行高决定文字垂直居中 */
+  line-height: 56rpx !important;
+  /* 按钮高度 */
+  height: 56rpx !important;
+  /* 按钮字号 */
+  font-size: 26rpx !important;
+  /* 字重 */
+  font-weight: 600;
+  /* 红色渐变背景 */
+  background: linear-gradient(135deg, #e53935, #c62828) !important;
+  /* 文字白色 */
+  color: #fff !important;
+  /* 圆角胶囊 */
+  border-radius: 28rpx !important;
+}
+
+/* 去掉签到按钮默认边框 */
+.mine-sign-btn::after {
+  /* 移除伪元素边框 */
+  border: none;
+}
+
+/* 签到按钮 hover 效果（可点击） */
+.mine-sign-btn-hover {
+  /* 按压时略微透明 */
+  opacity: 0.92;
+}
+
+/* 已签到按钮 hover 效果（禁用） */
+.mine-sign-btn-hover-none {
+  /* 禁用态保持不变 */
+  opacity: 1;
+}
+
+/* 签到按钮禁用态（已签到） */
+.mine-sign-btn.mine-sign-btn--done,
+.mine-sign-btn[disabled] {
+  /* 灰色背景 */
+  background: #e8e8e8 !important;
+  /* 灰色文字 */
+  color: #9e9e9e !important;
+  /* 字重恢复常规 */
+  font-weight: 400 !important;
+}
+
+/* 禁用态去边框 */
+.mine-sign-btn.mine-sign-btn--done::after,
+.mine-sign-btn[disabled]::after {
+  /* 强制去掉伪元素边框 */
+  border: none !important;
+}
+
+/* 积分卡片中分割线 */
+.coin-divider {
+  /* 分割线高度 */
+  height: 1rpx;
+  /* 分割线颜色 */
+  background: #eee;
+  /* 与上下内容间距 */
+  margin: 16rpx 0 8rpx;
+}
+
+/* 积分菜单区域（可点击跳转积分页） */
+.coin-menu {
+  /* 顶部留白，避免贴分割线 */
+  padding-top: 8rpx;
+}
+
+/* 积分区域右侧金额容器 */
+.menu-right {
+  /* 横向排版金额/单位/箭头 */
+  display: flex;
+  /* 垂直居中 */
+  align-items: center;
+  /* 子元素间距 */
+  gap: 8rpx;
+  /* 防止被压缩 */
+  flex-shrink: 0;
+}
+
+/* 积分金额数字 */
+.coin-num {
+  /* 金额字号 */
+  font-size: 32rpx;
+  /* 金额字重 */
+  font-weight: 700;
+  /* 红色突出金额 */
+  color: #c62828;
+}
+
+/* 积分单位图标（替代原「币」字） */
+.coin-suffix-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 4rpx;
+  flex-shrink: 0;
+}
+
+/* 积分兑换菜单区域（第三个元素，可点击） */
+.exchange-menu {
+  /* 与分割线拉开，保持与上方模块节奏一致 */
+  padding-top: 12rpx;
+}
+
+/* 意见反馈：独立第三张卡片 */
+.feedback-entry-card {
+  padding-bottom: 8rpx;
+}
+
+/* 新手指引4 展示时，积分行的高亮 */
+.guide-target {
+  position: relative;
+  z-index: 3100;
+}
+
+/* 新手指引4 展示时，积分行的高亮描边 */
+.guide-target-focus {
+  margin: -12rpx -18rpx; /* 第一个值调整高度，第二个值调整宽度*/
+  padding: 12rpx 18rpx; /* 第一个值调整高度，第二个值调整宽度*/
+  border-radius: 12rpx;
+  background: #fff8f8;
+  box-shadow: 0 0 0 4rpx rgba(198, 40, 40, 0.18);
+}
+
+/*mine 页面的新手指引蒙层 */
+.coach-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55); /* 最后一个值是背景蒙层的透明度，越大越黑 */
+  z-index: 3000;
+}
+
+/*mine 页面的新手指引弹窗 */
+.coach-bubble {
+  position: fixed;
+  width: 640rpx;
+  max-width: calc(100vw - 80rpx);
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-sizing: border-box;
+  z-index: 3200;
+  opacity: 1;/*（越小越透明）*/
+}
+
+.coach-bubble-mine {
+  left: 50%;
+  top: 260rpx;
+  transform: translateX(-50%);
+}
+
+.coach-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.coach-content {
+  font-size: 26rpx;
+  line-height: 1.6;
+  color: #555;
+}
+
+.coach-actions {
+  margin-top: 18rpx;
+  display: flex;
+  justify-content: flex-end;
+  gap: 14rpx;
+}
+
+.coach-skip,
+.coach-next {
+  margin: 0;
+}
+
+.coach-arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.coach-arrow-up {
+  left: 50%;
+  top: -20rpx;
+  transform: translateX(-50%);
+  border-left: 16rpx solid transparent;
+  border-right: 16rpx solid transparent;
+  border-bottom: 20rpx solid #fff;
+}
+
+.coach-arrow-down {
+  left: 50%;
+  bottom: -20rpx;
+  transform: translateX(-50%);
+  border-left: 16rpx solid transparent;
+  border-right: 16rpx solid transparent;
+  border-top: 20rpx solid #fff;
+}

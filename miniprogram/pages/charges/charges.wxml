@@ -1,0 +1,313 @@
+<page-meta page-style="{{chargesGuideVisible ? 'overflow:hidden;height:100vh;' : ''}}" />
+<view class="page safe-bottom {{chargesGuideVisible ? 'page--charges-guide-lock' : ''}}">
+  <view class="card pending-notice" wx:if="{{hasPendingConfirm}}" bindtap="goPendingList">
+    <view class="pending-notice-row">
+      <text class="pending-notice-text">{{t.pendingNotice}}</text>
+      <text class="pending-notice-arrow">{{t.pendingGo}} ›</text>
+    </view>
+  </view>
+
+  <view class="card relation-entry {{onboardingVisible ? 'guide-target' : ''}}" bindtap="goRelation">
+    <view class="relation-row">
+      <view class="relation-title-wrap">
+        <image class="relation-invite-icon" src="/image/invite.png" mode="aspectFit" />
+        <text class="relation-title">{{t.relationTitle}}</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <text class="muted relation-desc">{{t.relationDesc}}</text>
+  </view>
+
+  <view class="empty muted" wx:if="{{!loading && guardians.length === 0 && charges.length === 0}}">
+    {{isGuest ? '注册登录后可绑定监护人与被监护人' : t.empty}}
+    <button
+      wx:if="{{isGuest}}"
+      class="guest-example-btn"
+      type="warn"
+      loading="{{exampleLoading}}"
+      disabled="{{exampleLoading}}"
+      bindtap="onOpenGuestExample"
+    >
+      查看示例图
+    </button>
+  </view>
+  <view class="loading muted" wx:if="{{loading}}">{{c.loading}}</view>
+
+  <view class="section-wrap" wx:if="{{guardians.length > 0 || charges.length > 0}}">
+    <view class="section-head section-head-toggle" bindtap="toggleGuardians">
+      <view class="section-head-left">
+        <text class="section-title">{{t.sectionGuardians}}</text>
+        <text class="section-count muted">({{guardians.length}})</text>
+      </view>
+      <text class="section-toggle muted">{{guardiansExpanded ? t.sectionCollapse : t.sectionExpand}}</text>
+    </view>
+    <view wx:if="{{!guardiansExpanded}}" class="section-collapsed-hint muted" bindtap="toggleGuardians">
+      <text>{{t.sectionCollapsedLead}}{{guardians.length}}{{t.sectionCollapsedGuardiansTail}}</text>
+    </view>
+    <view
+      wx:if="{{guardiansExpanded && guardians.length === 0 && charges.length > 0}}"
+      class="section-empty muted"
+    >
+      {{t.emptyGuardiansBlock}}
+    </view>
+  <block wx:if="{{guardiansExpanded}}">
+    <block wx:for="{{guardians}}" wx:key="relationId">
+    <view class="card item item-card">
+      <view class="row">
+        <image
+          wx:if="{{item.avatarUrl}}"
+          class="avatar"
+          src="{{item.avatarUrl}}"
+          mode="aspectFill"
+        />
+        <view wx:else class="avatar ph">{{item.initial}}</view>
+        <view class="meta">
+          <view class="name-row">
+            <view class="name">{{item.nickname}}</view>
+            <view
+              class="remark-icon"
+              catchtap="onEditRemarkTap"
+              data-relation-id="{{item.relationId}}"
+              data-current-remark="{{item.remark}}"
+            >
+              <image class="remark-icon-img" src="/image/edit.png" mode="aspectFit" />
+            </view>
+          </view>
+          <view class="muted small">{{t.guardianSub}}</view>
+        </view>
+      </view>
+      <view
+        class="del-icon"
+        catchtap="onDeleteRelationTap"
+        data-relation-id="{{item.relationId}}"
+        data-nickname="{{item.nickname}}"
+        data-kind="guardian"
+      >
+        <image class="del-icon-img" src="/image/delete.png" mode="aspectFit" />
+      </view>
+    </view>
+    </block>
+  </block>
+  </view>
+
+  <view class="section-wrap" wx:if="{{guardians.length > 0 || charges.length > 0}}">
+    <view class="section-head section-head-toggle" bindtap="toggleCharges">
+      <view class="section-head-left">
+        <text class="section-title">{{t.sectionCharges}}</text>
+        <text class="section-count muted">({{chargeSlotUsed}}/{{chargeSlotTotal}})</text>
+        <image
+          wx:if="{{charges.length > 0}}"
+          class="section-help-icon"
+          src="/image/wenhao.png"
+          mode="aspectFit"
+          catchtap="onChargesHelpIconTap"
+        />
+      </view>
+      <text class="section-toggle muted">{{chargesExpanded ? t.sectionCollapse : t.sectionExpand}}</text>
+    </view>
+    <view wx:if="{{!chargesExpanded}}" class="section-collapsed-hint muted" bindtap="toggleCharges">
+      <text>{{t.sectionCollapsedLead}}{{charges.length}}{{t.sectionCollapsedChargesTail}}</text>
+    </view>
+    <view
+      wx:if="{{chargesExpanded && charges.length === 0 && guardians.length > 0}}"
+      class="section-empty muted"
+    >
+      {{t.emptyChargesBlock}}
+    </view>
+  <block wx:if="{{chargesExpanded}}">
+    <block wx:for="{{charges}}" wx:key="relationId">
+    <view class="card item item-card charge-card">
+      <view class="charge-main">
+        <view class="row">
+          <image
+            wx:if="{{item.avatarUrl}}"
+            class="avatar"
+            src="{{item.avatarUrl}}"
+            mode="aspectFill"
+          />
+          <view wx:else class="avatar ph">{{item.initial}}</view>
+          <view class="meta">
+            <view
+              class="name-row {{index === 0 ? 'charges-guide-name-row-first' : ''}} {{chargesGuideVisible && chargesGuideStepId === 'cg_remark' && index === 0 ? 'guide-target guide-target-focus' : ''}}"
+            >
+              <view class="name">{{item.nickname}}</view>
+              <view
+                class="remark-icon"
+                catchtap="onEditRemarkTap"
+                data-relation-id="{{item.relationId}}"
+                data-current-remark="{{item.remark}}"
+              >
+                <image class="remark-icon-img" src="/image/edit.png" mode="aspectFit" />
+              </view>
+            </view>
+            <view class="muted small">{{t.chargeLastPrefix}}{{item.lastText}}</view>
+          </view>
+        </view>
+      </view>
+      <view class="charge-actions">
+        <view class="charge-actions-spacer" />
+        <block wx:if="{{index === 0}}">
+          <view
+            class="charges-guide-track-anchor {{chargesGuideVisible && chargesGuideStepId === 'cg_track' ? 'guide-target guide-target-focus' : ''}}"
+          >
+            <button
+              class="track-btn"
+              size="mini"
+              type="default"
+              plain
+              catchtap="onChargeTap"
+              data-id="{{item.userId}}"
+              data-nickname="{{item.nickname}}"
+            >
+              {{t.viewTrackBtn}}
+            </button>
+          </view>
+        </block>
+        <button
+          wx:else
+          class="track-btn"
+          size="mini"
+          type="default"
+          plain
+          catchtap="onChargeTap"
+          data-id="{{item.userId}}"
+          data-nickname="{{item.nickname}}"
+        >
+          {{t.viewTrackBtn}}
+        </button>
+        <button
+          class="req-btn {{index === 0 ? 'charges-guide-require-first' : ''}} {{chargesGuideVisible && chargesGuideStepId === 'cg_require' && index === 0 ? 'guide-target' : ''}}"
+          size="mini"
+          type="warn"
+          open-type="share"
+          data-share-type="require"
+          catchtap="onRequireTap"
+        >
+          {{t.requireShareBtn}}
+        </button>
+        <view
+          class="del-icon del-icon-inline {{index === 0 ? 'charges-guide-del-first' : ''}} {{chargesGuideVisible && chargesGuideStepId === 'cg_unbind' && index === 0 ? 'guide-target' : ''}}"
+          catchtap="onDeleteRelationTap"
+          data-relation-id="{{item.relationId}}"
+          data-nickname="{{item.nickname}}"
+          data-kind="charge"
+        >
+          <image class="del-icon-img" src="/image/delete.png" mode="aspectFit" />
+        </view>
+      </view>
+    </view>
+    </block>
+  </block>
+  </view>
+
+  <view class="invite-modal-mask" wx:if="{{showInviteModal}}" catchtap="onCloseInviteModal">
+    <view class="invite-modal" catchtap="noop">
+      <view class="invite-modal-title">{{relationT.sectionInvite}}</view>
+      <view class="muted invite-modal-hint">{{relationT.inviteHint}}</view>
+      <view class="invite-modal-btns">
+        <!-- 一键邀请：按钮字号/内边距直接改下面 style 中的 rpx 即可 -->
+        <button
+          class="invite-modal-btn"
+          style="font-size:28rpx;padding:12rpx 18rpx;line-height:2;"
+          size="mini"
+          type="warn"
+          open-type="share"
+          data-share-type="be_my_guardian"
+        >
+          {{relationT.shareBeGuardian}}
+        </button>
+        <button
+          wx:if="{{chargeSlotUsed < chargeSlotTotal}}"
+          class="invite-modal-btn"
+          style="font-size:28rpx;padding:12rpx 18rpx;line-height:2;"
+          size="mini"
+          type="warn"
+          open-type="share"
+          data-share-type="be_my_charge"
+        >
+          {{relationT.shareBeCharge}}
+        </button>
+        <button
+          wx:else
+          class="invite-modal-btn"
+          style="font-size:28rpx;padding:12rpx 18rpx;line-height:2;"
+          size="mini"
+          type="warn"
+          catchtap="onTapInviteBeChargeWhenFull"
+        >
+          {{relationT.shareBeCharge}}
+        </button>
+      </view>
+      <button 
+        class="invite-modal-close" 
+        bindtap="onCloseInviteModal"
+        style="font-size:26rpx;padding:10rpx 24rpx;line-height:2;"
+      >{{t.inviteModalClose}}</button>
+    </view>
+  </view>
+
+  <view class="example-modal-mask" wx:if="{{showExampleModal}}" catchtap="onCloseGuestExample">
+    <view class="example-modal" catchtap="noop">
+      <view class="example-modal-title">示例图</view>
+      <swiper
+        class="example-swiper"
+        circular
+        indicator-dots
+        indicator-active-color="#c62828"
+        autoplay
+        interval="3500"
+        duration="300"
+      >
+        <block wx:for="{{exampleImages}}" wx:key="*this">
+          <swiper-item>
+            <image class="example-image" src="{{item}}" mode="aspectFit" />
+          </swiper-item>
+        </block>
+      </swiper>
+      <button class="example-modal-close" bindtap="onCloseGuestExample">关闭</button>
+    </view>
+  </view>
+
+  <view class="coach-mask" wx:if="{{onboardingVisible}}">
+    <view class="coach-bubble coach-bubble-charges" style="{{onboardingBubbleStyle}}" catchtap="noop">
+      <view class="coach-arrow coach-arrow-up" style="{{onboardingArrowStyle}}"></view>
+      <view class="coach-title">{{onboardingTitle}}</view>
+      <view class="coach-content">{{onboardingContent}}</view>
+      <view class="coach-actions">
+        <button class="coach-skip" size="mini" bindtap="onOnboardingSkip">跳过</button>
+        <button class="coach-next" size="mini" type="warn" bindtap="onOnboardingNext">{{onboardingNextText}}</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="charges-help-modal-mask" wx:if="{{showChargesHelpModal}}" catchtap="onCloseChargesHelpModal">
+    <view class="charges-help-modal" catchtap="noop">
+      <view class="charges-help-modal-title">{{t.guardianHelpIntroTitle}}</view>
+      <view class="charges-help-modal-body muted">{{t.guardianHelpIntroBody}}</view>
+      <view class="charges-help-modal-btns">
+        <button class="charges-help-btn-secondary" size="mini" bindtap="onCloseChargesHelpModal">
+          {{t.guardianHelpGotIt}}
+        </button>
+        <button class="charges-help-btn-primary" size="mini" type="warn" bindtap="onStartChargesGuideTap">
+          {{t.guardianHelpViewGuide}}
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <block wx:if="{{chargesGuideVisible}}">
+    <view class="charges-guide-dim" catchtap="noop" catchtouchmove="noop" />
+    <view class="coach-bubble coach-bubble-charges-guide" style="{{chargesGuideBubbleStyle}}" catchtap="noop">
+      <view
+        class="coach-arrow {{chargesGuideArrowDirection === 'down' ? 'coach-arrow-down' : 'coach-arrow-up'}}"
+        style="{{chargesGuideArrowStyle}}"
+      ></view>
+      <view class="coach-title">{{chargesGuideTitle}}</view>
+      <view class="coach-content">{{chargesGuideContent}}</view>
+      <view class="coach-actions">
+        <button class="coach-skip" size="mini" bindtap="onChargesGuideSkip">跳过</button>
+        <button class="coach-next" size="mini" type="warn" bindtap="onChargesGuideNext">{{chargesGuideNextText}}</button>
+      </view>
+    </view>
+  </block>
+</view>

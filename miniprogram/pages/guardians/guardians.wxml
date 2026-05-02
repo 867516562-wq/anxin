@@ -1,0 +1,20 @@
+<view class="page safe-bottom">
+  <view class="empty muted" wx:if="{{!loading && list.length === 0}}">
+    {{g.empty}}
+  </view>
+  <view class="loading muted" wx:if="{{loading}}">{{c.loading}}</view>
+  <block wx:for="{{list}}" wx:key="relationId">
+    <view class="card item">
+      <view class="row">
+        <image
+          wx:if="{{item.avatarUrl}}"
+          class="avatar"
+          src="{{item.avatarUrl}}"
+          mode="aspectFill"
+        />
+        <view wx:else class="avatar ph">{{item.initial}}</view>
+        <view class="name">{{item.nickname}}</view>
+      </view>
+    </view>
+  </block>
+</view>

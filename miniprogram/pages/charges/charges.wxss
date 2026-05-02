@@ -1,0 +1,586 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 32rpx;
+}
+
+/* 监护指引：与 page-meta / setPageStyle 一起锁住整页滚动 */
+.page--charges-guide-lock {
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.relation-entry {
+  margin-bottom: 20rpx;
+}
+
+.pending-notice {
+  margin-bottom: 16rpx;
+  border: 1rpx solid #f7c4c4;
+  background: #fff7f7;
+}
+
+.pending-notice-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.pending-notice-text {
+  font-size: 28rpx;
+  color: #b71c1c;
+}
+
+.pending-notice-arrow {
+  font-size: 26rpx;
+  color: #c62828;
+  flex-shrink: 0;
+}
+
+.relation-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.relation-title {
+  font-size: 32rpx;
+}
+
+.relation-invite-icon {
+  width: 40rpx;
+  height: 40rpx;
+  flex-shrink: 0;
+}
+
+.relation-title-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.relation-desc {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 26rpx;
+}
+
+.arrow {
+  color: #bbb;
+  font-size: 40rpx;
+}
+
+.empty,
+.loading {
+  padding: 48rpx 32rpx;
+  text-align: center;
+  font-size: 28rpx;
+}
+
+.guest-example-btn {
+  margin-top: 22rpx;
+  width: 100%;
+  display: block;
+  box-sizing: border-box;
+  text-align: center;
+  background: #c62828;
+  color: #fff;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  line-height: 2.2;
+}
+
+.guest-example-btn::after {
+  border: none;
+}
+
+/* ---------- 邀请家人弹窗（监护列表 charges）---------- */
+/* 两个「一键邀请」分享按钮的字号/内边距：在 charges.wxml 对应 button 的 style 里改 rpx。 */
+
+.invite-modal-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx;
+  box-sizing: border-box;
+}
+
+/* 弹窗白底卡片；整体最大宽度在此，与按钮宽度无直接耦合 */
+.invite-modal {
+  width: 100%;
+  max-width: 640rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  box-sizing: border-box;
+}
+
+.invite-modal-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 16rpx;
+  color: #333;
+}
+
+.invite-modal-hint {
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+/* 两个邀请按钮纵向排列，与下方关闭按钮同宽（均占满弹窗内容区） */
+.invite-modal-btns {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16rpx;
+  margin-top: 24rpx;
+  width: 100%;
+}
+
+/* 组件默认边框等；字号与 padding 见 charges.wxml 内联 style */
+.invite-modal-btn {
+  margin: 0;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.invite-modal-close {
+  margin-top: 20rpx;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.example-modal-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1001;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32rpx;
+  box-sizing: border-box;
+}
+
+.example-modal {
+  width: 100%;
+  max-width: 680rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.example-modal-title {
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 700;
+  margin-bottom: 16rpx;
+}
+
+.example-swiper {
+  width: 100%;
+  height: 760rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.example-image {
+  width: 100%;
+  height: 100%;
+}
+
+.example-modal-close {
+  margin-top: 18rpx;
+}
+
+.section-title {
+  margin: 20rpx 24rpx 4rpx;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.section-wrap {
+  margin-bottom: 0;
+}
+
+.section-collapsed-hint {
+  margin: 0 24rpx 16rpx;
+  padding: 16rpx 20rpx;
+  font-size: 26rpx;
+  line-height: 1.5;
+  color: #666;
+  background: #f3f3f3;
+  border-radius: 12rpx;
+  box-sizing: border-box;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin: 20rpx 24rpx 4rpx;
+}
+
+.section-head-toggle {
+  padding: 8rpx 0;
+}
+
+.section-head-left {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8rpx 12rpx;
+  flex: 1;
+  min-width: 0;
+}
+
+.section-head .section-title {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.section-head-left .section-title {
+  flex: 0 1 auto;
+}
+
+.section-toggle {
+  font-size: 26rpx;
+  flex-shrink: 0;
+}
+
+.section-count {
+  font-size: 28rpx;
+  flex-shrink: 0;
+}
+
+.section-help-icon {
+  width: 36rpx;
+  height: 36rpx;
+  flex-shrink: 0;
+  margin-left: 4rpx;
+  align-self: center;
+  opacity: 0.85;
+}
+
+.charges-help-modal-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 3300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx;
+  box-sizing: border-box;
+}
+
+.charges-help-modal {
+  width: 100%;
+  max-width: 640rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  box-sizing: border-box;
+}
+
+.charges-help-modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.charges-help-modal-body {
+  font-size: 28rpx;
+  line-height: 1.55;
+  color: #666;
+  margin-bottom: 24rpx;
+}
+
+.charges-help-modal-btns {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.charges-help-btn-secondary,
+.charges-help-btn-primary {
+  margin: 0;
+}
+
+.section-empty {
+  margin: 8rpx 24rpx 16rpx;
+  padding: 20rpx 24rpx;
+  font-size: 26rpx;
+  line-height: 1.55;
+  color: #666;
+  background: #fafafa;
+  border-radius: 12rpx;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.item-card {
+  position: relative;
+}
+
+.item-card:not(.charge-card) {
+  padding-bottom: 15rpx;
+}
+
+.del-icon {
+  position: absolute;
+  right: 24rpx;
+  bottom: 24rpx;
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+}
+
+.del-icon-inline {
+  position: static;
+  flex-shrink: 0;
+}
+
+.del-icon-img {
+  width: 32rpx;
+  height: 32rpx;
+  display: block;
+}
+
+.charge-actions {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  flex-wrap: nowrap;
+}
+
+.charge-actions-spacer {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 监护指引第四步：整块突出「查看轨迹」按钮（锚点留给气泡箭头） */
+.charges-guide-track-anchor {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.charge-main {
+  border-radius: 8rpx;
+}
+
+.track-btn {
+  margin: 0;
+  color: #c62828;
+  background-color: transparent;
+}
+
+.track-btn::after {
+  border-color: #c62828;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: #eee;
+}
+
+.avatar.ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  color: #c62828;
+  font-weight: 600;
+}
+
+.meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  font-size: 34rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.name-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10rpx;
+}
+
+.remark-icon {
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4rpx;
+  flex-shrink: 0;
+}
+
+.remark-icon-img {
+  width: 28rpx;
+  height: 28rpx;
+  display: block;
+  opacity: 0.72;
+}
+
+.small {
+  font-size: 26rpx;
+  line-height: 1.4;
+}
+
+.req-btn {
+  margin: 0;
+}
+
+.guide-target {
+  position: relative;
+  z-index: 3100;
+}
+
+/* 操作区内联删除图标：勿改为 relative，避免第二步指引时左右偏移 */
+.del-icon-inline.guide-target {
+  position: static;
+  z-index: 3100;
+}
+
+/* 监护指引第一步：昵称 + 编辑图标高亮——只用背景与描边，避免负边距改动布局以致第二步删除图标移位 */
+.guide-target-focus {
+  border-radius: 12rpx;
+  background: #fff8f8;
+  box-shadow: 0 0 0 4rpx rgba(198, 40, 40, 0.18);
+}
+
+.coach-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 3000;
+}
+
+.coach-bubble {
+  position: fixed;
+  width: 640rpx;
+  max-width: calc(100vw - 80rpx);
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-sizing: border-box;
+  z-index: 3200;
+}
+
+.coach-bubble-charges {
+  left: 50%;
+  top: 230rpx;
+  transform: translateX(-50%);
+}
+
+.coach-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.coach-content {
+  font-size: 26rpx;
+  line-height: 1.6;
+  color: #555;
+}
+
+.coach-actions {
+  margin-top: 18rpx;
+  display: flex;
+  justify-content: flex-end;
+  gap: 14rpx;
+}
+
+.coach-skip,
+.coach-next {
+  margin: 0;
+}
+
+.coach-arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.coach-arrow-up {
+  left: 50%;
+  top: -20rpx;
+  transform: translateX(-50%);
+  border-left: 16rpx solid transparent;
+  border-right: 16rpx solid transparent;
+  border-bottom: 20rpx solid #fff;
+}
+
+.coach-arrow-down {
+  left: 50%;
+  bottom: -20rpx;
+  transform: translateX(-50%);
+  border-left: 16rpx solid transparent;
+  border-right: 16rpx solid transparent;
+  border-top: 20rpx solid #fff;
+}
+
+/* 与气泡拆成兄弟节点：dim 低于高亮(3100)，气泡高于高亮，避免气泡被压在蒙层子树内 */
+.charges-guide-dim {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 2800;
+}
+
+.coach-bubble-charges-guide {
+  z-index: 3200;
+  left: 50%;
+  top: 230rpx;
+  transform: translateX(-50%);
+}

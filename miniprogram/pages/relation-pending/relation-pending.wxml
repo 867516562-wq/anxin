@@ -1,0 +1,50 @@
+<view class="page safe-bottom">
+  <view class="loading muted" wx:if="{{loading}}">{{c.loading}}</view>
+  <view class="empty muted" wx:if="{{!loading && pending.length === 0}}">{{t.empty}}</view>
+
+  <block wx:for="{{pending}}" wx:key="relationId">
+    <view class="card pend">
+      <view class="pend-head">
+        <block wx:if="{{item.other}}">
+          <image
+            wx:if="{{item.other.avatar_url}}"
+            class="pend-avatar"
+            src="{{item.other.avatar_url}}"
+            mode="aspectFill"
+          />
+          <view wx:else class="pend-avatar pend-avatar-ph">{{item.otherInitial}}</view>
+        </block>
+        <view wx:else class="pend-avatar pend-avatar-ph">?</view>
+        <view class="pend-meta">
+          <view class="muted">{{item.directionLabel}}</view>
+          <view class="who" wx:if="{{item.other}}">{{t.otherPrefix}}{{item.other.nickname}}</view>
+        </view>
+      </view>
+      <view class="btns">
+        <button
+          class="pend-action-btn pend-action-primary"
+          type="primary"
+          data-id="{{item.relationId}}"
+          data-accept="1"
+          data-needs-charge-cap="{{item.needsChargeCap ? 1 : 0}}"
+          bindtap="onRespond"
+        >
+          {{t.agree}}
+        </button>
+        <button
+          class="pend-action-btn pend-action-secondary"
+          type="default"
+          data-id="{{item.relationId}}"
+          data-accept="0"
+          bindtap="onRespond"
+        >
+          {{t.reject}}
+        </button>
+      </view>
+    </view>
+  </block>
+
+  <view class="home-back-wrap" wx:if="{{!loading}}">
+    <button class="home-back-btn" type="primary" bindtap="onBackHome">{{t.backToHome || '回到首页'}}</button>
+  </view>
+</view>

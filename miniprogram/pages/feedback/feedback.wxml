@@ -1,0 +1,19 @@
+<view class="fb-root safe-bottom">
+  <view class="fb-toolbar">
+    <view class="fb-records" bindtap="onGoRecords">{{t.recordsBtn}}</view>
+  </view>
+  <view class="card fb-card">
+    <textarea
+      class="fb-textarea"
+      placeholder="{{t.placeholder}}"
+      maxlength="{{maxLen}}"
+      value="{{content}}"
+      bindinput="onInput"
+      show-confirm-bar="{{false}}"
+    />
+    <text class="fb-counter muted">{{content.length}} / {{maxLen}}</text>
+  </view>
+  <button class="fb-submit btn-primary" loading="{{submitting}}" disabled="{{submitting}}" bindtap="onSubmit">
+    {{t.submitBtn}}
+  </button>
+</view>

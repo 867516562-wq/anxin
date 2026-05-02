@@ -1,0 +1,94 @@
+{
+  "lazyCodeLoading": "requiredComponents",
+  "pages": [
+    "pages/report/report",
+    "pages/charges/charges",
+    "pages/mine/mine",
+    "pages/auth/auth"
+  ],
+  "subpackages": [
+    {
+      "root": "pages/charge-detail",
+      "pages": ["charge-detail"]
+    },
+    {
+      "root": "pages/guardians",
+      "pages": ["guardians"]
+    },
+    {
+      "root": "pages/relation-pending",
+      "pages": ["relation-pending"]
+    },
+    {
+      "root": "pages/coin",
+      "pages": ["coin"]
+    },
+    {
+      "root": "pages/coin-exchange",
+      "pages": ["coin-exchange"]
+    },
+    {
+      "root": "pages/coin-transactions",
+      "pages": ["coin-transactions"]
+    },
+    {
+      "root": "pages/feedback",
+      "pages": ["feedback"]
+    },
+    {
+      "root": "pages/feedback-list",
+      "pages": ["feedback-list"]
+    },
+    {
+      "root": "pages/feedback-detail",
+      "pages": ["feedback-detail"]
+    }
+  ],
+  "preloadRule": {
+    "pages/report/report": {
+      "network": "all",
+      "packages": ["pages/charge-detail", "pages/relation-pending"]
+    },
+    "pages/charges/charges": {
+      "network": "all",
+      "packages": ["pages/charge-detail", "pages/relation-pending", "pages/guardians"]
+    },
+    "pages/mine/mine": {
+      "network": "all",
+      "packages": ["pages/coin", "pages/coin-exchange", "pages/feedback"]
+    }
+  },
+  "window": {
+    "navigationBarTitleText": "云沐伴行",
+    "navigationBarBackgroundColor": "#C62828",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5F5F5"
+  },
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#C62828",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/report/report",
+        "text": "报平安"
+      },
+      {
+        "pagePath": "pages/charges/charges",
+        "text": "监护列表"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于将您的位置上报给已绑定的监护人"
+    }
+  },
+  "requiredPrivateInfos": ["getLocation"],
+  "sitemapLocation": "sitemap.json"
+}

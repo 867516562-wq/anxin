@@ -1,0 +1,40 @@
+<view class="page safe-bottom">
+  <view class="card summary-card">
+    <view class="summary-row">
+      <text class="summary-label">{{t.balanceLabel}}</text>
+      <view class="summary-balance">
+        <text class="summary-num">{{balance}}</text>
+        <image class="summary-coin-icon" src="/image/coin.png" mode="aspectFit" />
+      </view>
+    </view>
+    <view class="muted summary-desc">{{t.summaryDesc}}</view>
+  </view>
+
+  <view class="loading muted" wx:if="{{loading}}">{{c.loading}}</view>
+  <view class="empty muted" wx:if="{{!loading && exchangeItems.length === 0}}">{{t.emptyItems}}</view>
+
+  <block wx:for="{{exchangeItems}}" wx:key="id">
+    <view class="card exchange-item">
+      <view class="item-top">
+        <text class="item-name">{{item.name}}</text>
+        <view class="item-cost-wrap">
+          <text class="item-cost">{{item.cost}}</text>
+          <image class="item-cost-coin" src="/image/coin.png" mode="aspectFit" />
+        </view>
+      </view>
+      <view class="item-remark muted" wx:if="{{item.remark}}">{{item.remark}}</view>
+      <view class="item-active" wx:if="{{item.activeLine}}">{{item.activeLine}}</view>
+      <button
+        class="exchange-btn"
+        type="warn"
+        size="mini"
+        data-id="{{item.id}}"
+        loading="{{submittingId === item.id}}"
+        disabled="{{submittingId !== '' || item.disabled}}"
+        bindtap="onExchangeTap"
+      >
+        {{item.btnText || t.exchangeBtn}}
+      </button>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,116 @@
+/**
+ * 关系申请处理页样式
+ *
+ * 【正文字号】
+ * - 卡片内基础字：改 `.page` 的 `font-size`（rpx）。
+ * - 灰色说明（关系方向等 `.muted`）：改 `.page .muted` 的 `font-size`。
+ * - 对方昵称与编号行：改 `.pend .who` 的 `font-size`。
+ * - 全页「加载中 / 空列表」：改 `.page .loading, .page .empty` 的 `font-size`。
+ *
+ * 【同意 / 拒绝按钮】
+ * - 纵向排列与居中：`.btns`（`flex-direction`、`align-items`、`gap`）。
+ * - 按钮宽度：`max-width` + `width: 100%`（在 `.pend-action-btn`）。
+ * - 按钮内文字与内边距：`.pend-action-btn` 的 `font-size`、`padding`；边框在 `::after`。
+ *
+ * 【对方头像】
+ * - 圆尺寸：`.pend-avatar` 的 `width` / `height`。
+ * - 与文字间距：`.pend-head` 的 `gap`。
+ */
+
+.page {
+  min-height: 100vh;
+  padding-bottom: 48rpx;
+  font-size: 40rpx;
+}
+
+.page .muted {
+  font-size: 30rpx;
+}
+
+.page .loading,
+.page .empty {
+  padding: 48rpx 32rpx;
+  text-align: center;
+  font-size: 32rpx;
+}
+
+.pend-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 24rpx;
+}
+
+.pend-avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: #eee;
+  flex-shrink: 0;
+}
+
+.pend-avatar-ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  color: #c62828;
+  font-weight: 600;
+}
+
+.pend-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.pend .who {
+  margin-top: 12rpx;
+  font-size: 32rpx;
+  word-break: break-all;
+}
+
+.btns {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+  margin-top: 24rpx;
+}
+
+.pend-action-btn {
+  margin: 0;
+  width: 100%;
+  max-width: 480rpx;
+  box-sizing: border-box;
+  font-size: 30rpx;
+  padding: 18rpx 32rpx;
+  line-height: 1.4;
+}
+
+.pend-action-btn::after {
+  border-radius: 12rpx;
+}
+
+.pend-action-secondary {
+  color: #333;
+}
+
+.home-back-wrap {
+  padding: 32rpx 24rpx 0;
+  box-sizing: border-box;
+}
+
+.home-back-btn {
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 32rpx;
+  padding: 22rpx 32rpx;
+  line-height: 1.4;
+  color: #fff !important;
+  background: linear-gradient(135deg, #ed5654, #d04b4b) !important;
+}
+
+.home-back-btn::after {
+  border-radius: 12rpx;
+  border: 0 !important;
+}

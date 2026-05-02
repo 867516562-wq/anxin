@@ -1,0 +1,22 @@
+<view class="page safe-bottom">
+  <view class="card hero">
+    <view class="title">{{a.title}}</view>
+    <view class="muted">{{a.desc}}</view>
+    <view class="auth-profile-row">
+      <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image wx:if="{{avatarTempUrl}}" class="avatar" src="{{avatarTempUrl}}" mode="aspectFill" />
+        <view wx:else class="avatar ph">{{nicknameInitial}}</view>
+      </button>
+      <input
+        class="nickname-input"
+        type="nickname"
+        placeholder="{{a.nicknamePlaceholderRegister}}"
+        value="{{draftNickname}}"
+        bindinput="onNicknameInput"
+      />
+    </view>
+    <button class="btn-primary auth-btn" loading="{{loading}}" disabled="{{loading}}" bindtap="onAuthorize">
+      {{a.btnAuthorize}}
+    </button>
+  </view>
+</view>

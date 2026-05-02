@@ -1,0 +1,157 @@
+<page-meta page-style="{{chargesGuideVisible ? 'overflow:hidden;height:100vh;' : ''}}" />
+<view class="page safe-bottom {{chargesGuideVisible ? 'page--charges-guide-lock' : ''}}">
+  <view
+    class="card track-exchange-guide charges-guide-exchange {{chargesGuideVisible && chargesGuideStepId === 'cg_exchange' ? 'guide-target' : ''}}"
+    wx:if="{{!loading}}"
+  >
+    <view class="guide-title">{{trackGuideTitle}}</view>
+    <view class="muted guide-desc" wx:if="{{!trackAccessUntilText}}">
+      {{guideDefaultLine}}
+    </view>
+    <view class="muted guide-desc" wx:else>
+      {{guideActiveLine}}
+    </view>
+    <button
+      class="guide-btn"
+      size="mini"
+      type="warn"
+      bindtap="onExchangeTrackTap"
+      wx:if="{{canExchangeTrack}}"
+    >{{d.goExchange}}</button>
+  </view>
+
+  <view
+    class="card map-wrap charges-guide-map-card {{chargesGuideVisible && chargesGuideStepId === 'cg_map' ? 'guide-target' : ''}}"
+    wx:if="{{!loading}}"
+  >
+    <view class="map-head">
+      <view class="map-title">{{mapTitleText}}</view>
+      <view class="map-toggle" bindtap="onToggleMap">{{mapCollapsed ? 'v' : '^'}}</view>
+    </view>
+    <view class="map-skeleton" wx:if="{{!mapRenderReady}}">
+      <view class="map-skeleton-line"></view>
+      <view class="map-skeleton-block"></view>
+    </view>
+    <view class="map-summary muted" wx:if="{{mapRenderReady && mapReady && mapCollapsed}}">
+      {{d.mapSummaryPrefix}}{{pointCount}}{{d.mapSummaryMid}}{{latestReportTime || c.unknown}}
+    </view>
+    <view class="map-empty muted" wx:if="{{mapRenderReady && !mapReady}}">{{d.mapEmpty}}</view>
+    <view class="map-box" wx:if="{{mapRenderReady && mapReady && !mapCollapsed}}">
+      <map
+        id="trackMapCard"
+        class="track-map"
+        latitude="{{mapLatitude}}"
+        longitude="{{mapLongitude}}"
+        scale="{{mapScale}}"
+        polyline="{{polyline}}"
+        markers="{{markers}}"
+        include-points="{{mapIncludePoints}}"
+        include-padding="{{mapIncludePadding}}"
+        show-location="true"
+      />
+      <view class="map-fullscreen-btn" catchtap="onEnterMapFullscreen">⛶</view>
+    </view>
+  </view>
+  <view class="map-fullscreen-mask" wx:if="{{mapRenderReady && mapReady && mapFullscreen}}">
+    <map
+      id="trackMapFullscreen"
+      class="track-map-fullscreen"
+      latitude="{{mapLatitude}}"
+      longitude="{{mapLongitude}}"
+      scale="{{mapScale}}"
+      polyline="{{polyline}}"
+      markers="{{markers}}"
+      include-points="{{mapIncludePoints}}"
+      include-padding="{{mapIncludePadding}}"
+      show-location="true"
+    >
+      <cover-view class="map-fullscreen-close" bindtap="onExitMapFullscreen">×</cover-view>
+    </map>
+  </view>
+  <view class="tip muted" wx:if="{{!loading && list.length > 0}}">{{listTipText}}</view>
+  <view class="tap-hint muted" wx:if="{{!loading && list.length > 0}}">{{d.listTapHint}}</view>
+  <view class="loading muted" wx:if="{{loading}}">{{c.loading}}</view>
+  <view
+    class="empty muted charges-guide-empty {{chargesGuideVisible && chargesGuideStepId === 'cg_list_nav' && list.length === 0 ? 'guide-target' : ''}}"
+    wx:if="{{!loading && list.length === 0}}"
+  >{{emptyText || d.emptyFallback}}</view>
+  <block wx:for="{{list}}" wx:for-index="idx" wx:key="id">
+    <view
+      class="card loc-card {{idx === 0 ? 'charges-guide-loc-first' : ''}} {{item.hasCoords ? 'loc-card--tap' : 'loc-card--disabled'}} {{chargesGuideVisible && chargesGuideStepId === 'cg_list_nav' && list.length > 0 && idx === 0 ? 'guide-target' : ''}}"
+      hover-class="{{item.hasCoords ? 'loc-card-hover' : ''}}"
+      bindtap="onReportItemTap"
+      bindtouchstart="onCardTouchStart"
+      bindtouchmove="onCardTouchMove"
+      bindtouchend="onCardTouchEnd"
+      data-id="{{item.id}}"
+    >
+      <view class="loc-top">
+        <view class="loc-time">{{item.timeText}}</view>
+        <view class="loc-chevron" wx:if="{{item.hasCoords}}">›</view>
+      </view>
+      <view class="loc-addr">{{item.addressText}}</view>
+      <view class="loc-bottom">
+        <view class="loc-click-hint" wx:if="{{item.hasCoords}}">点击打开地图导航</view>
+      </view>
+    </view>
+  </block>
+
+  <view class="exchange-modal-mask" wx:if="{{showExchangeModal}}" catchtap="onCloseExchangeModal">
+    <view class="exchange-modal" catchtap="noop">
+      <view class="exchange-modal-title">{{d.exchangeModalTitle}}</view>
+      <block wx:for="{{exchangeOptions}}" wx:key="id">
+        <view class="exchange-option" data-id="{{item.id}}" bindtap="onPickExchangeOption">
+          <text class="exchange-option-name">{{item.name}}</text>
+          <view class="exchange-option-cost">
+            <text class="exchange-option-cost-num">{{item.cost}}</text>
+            <image class="exchange-option-coin-icon" src="{{item.coinIcon}}" mode="aspectFit" />
+          </view>
+        </view>
+      </block>
+      <button class="exchange-modal-cancel" bindtap="onCloseExchangeModal">{{d.exchangeModalCancel}}</button>
+    </view>
+  </view>
+
+  <view class="upsell-modal-mask" wx:if="{{showUpsellModal}}" catchtap="onCloseUpsellModal">
+    <view class="upsell-modal" catchtap="noop">
+      <view class="upsell-modal-title">{{d.upsellMapTitle}}</view>
+      <view class="upsell-modal-body muted">{{upsellBodyText}}</view>
+      <button class="upsell-btn upsell-btn-primary" type="warn" bindtap="onUpsellGoMember">{{upsellMemberBtnText}}</button>
+      <button class="upsell-btn" type="warn" bindtap="onUpsellCoinUnlock" wx:if="{{!memberTimedRightsUnlocked}}">{{upsellCoinBtnText}}</button>
+      <button class="upsell-btn-link" bindtap="onCloseUpsellModal">{{d.upsellCancel}}</button>
+    </view>
+  </view>
+
+  <view class="exchange-modal-mask" wx:if="{{showMemberExchangeModal}}" catchtap="onCloseMemberExchangeModal">
+    <view class="exchange-modal" catchtap="noop">
+      <view class="exchange-modal-title">兑换会员</view>
+      <block wx:for="{{memberExchangeOptions}}" wx:key="id">
+        <view class="exchange-option" data-id="{{item.id}}" bindtap="onPickMemberExchange">
+          <text class="exchange-option-name">{{item.name}}</text>
+          <view class="exchange-option-cost">
+            <text class="exchange-option-cost-num">{{item.cost}}</text>
+            <image class="exchange-option-coin-icon" src="/image/coin.png" mode="aspectFit" />
+          </view>
+        </view>
+      </block>
+      <button class="exchange-modal-cancel" bindtap="onCloseMemberExchangeModal">取消</button>
+    </view>
+  </view>
+
+  <block wx:if="{{chargesGuideVisible}}">
+    <view class="charges-guide-dim" catchtap="noop" catchtouchmove="noop" />
+    <view class="coach-bubble coach-bubble-charge-detail-guide" style="{{chargesGuideBubbleStyle}}" catchtap="noop">
+      <view
+        class="coach-arrow {{chargesGuideArrowDirection === 'down' ? 'coach-arrow-down' : 'coach-arrow-up'}}"
+        style="{{chargesGuideArrowStyle}}"
+      ></view>
+      <view class="coach-title">{{chargesGuideTitle}}</view>
+      <view class="coach-content">{{chargesGuideContent}}</view>
+      <view class="coach-actions">
+        <button class="coach-skip" size="mini" bindtap="onChargesGuideSkip">跳过</button>
+        <button class="coach-next" size="mini" type="warn" bindtap="onChargesGuideNext">{{chargesGuideNextText}}</button>
+      </view>
+    </view>
+  </block>
+
+</view>

@@ -1,0 +1,32 @@
+<view class="page safe-bottom">
+  <view class="card intro">
+    <view class="intro-title">{{introTitle}}</view>
+    <view class="muted intro-desc">{{t.introDesc}}</view>
+  </view>
+
+  <view class="loading muted" wx:if="{{loading}}">{{c.loading}}</view>
+  <view class="empty muted" wx:if="{{!loading && list.length === 0}}">{{emptyText}}</view>
+
+  <block wx:for="{{list}}" wx:key="id">
+    <view class="card tx-item">
+      <view class="tx-top">
+        <text class="tx-desc">{{item.desc}}</text>
+        <text class="tx-amt {{item.isPlus ? 'plus' : 'minus'}}">{{item.amountText}}</text>
+      </view>
+      <view class="muted tx-meta">{{item.timeText}} · {{item.typeLabel}}</view>
+    </view>
+  </block>
+
+  <button
+    class="more-btn"
+    wx:if="{{!loading && hasMore}}"
+    loading="{{loadingMore}}"
+    disabled="{{loadingMore}}"
+    bindtap="onLoadMore"
+  >
+    {{t.loadMoreBtn}}
+  </button>
+  <view class="muted footer-tip" wx:if="{{!loading && !hasMore && list.length > 0}}">
+    {{footerTip}}
+  </view>
+</view>

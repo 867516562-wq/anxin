@@ -1,0 +1,360 @@
+/* 页面根容器：占满视口并给底部留白，避免内容被安全区遮挡 */
+.page {
+  /* 至少占据整屏高度，内容少时也能撑满页面 */
+  min-height: 100vh;
+  /* 页面底部额外留白，避免最后一项贴边 */
+  padding-bottom: 48rpx;
+}
+
+/* 顶部余额卡片容器 */
+.hero {
+  /* 作为定位上下文，便于内部元素后续扩展绝对定位 */
+  position: relative;
+  /* 卡片内部文字默认居中展示 */
+  text-align: center;
+  /* 顶部内边距，拉开与卡片边缘距离 */
+  padding-top: 16rpx;
+  /* 底部内边距，给余额与说明留呼吸空间 */
+  padding-bottom: 32rpx;
+}
+
+/* 余额卡片顶部行：右上角“获取方式”按钮区域 */
+.hero-top {
+  /* 使用弹性布局便于右对齐按钮 */
+  display: flex;
+  /* 子元素靠右排列 */
+  justify-content: flex-end;
+  /* 垂直方向居中对齐 */
+  align-items: center;
+  /* 预留最小高度，保证无论文案长短布局稳定 */
+  min-height: 40rpx;
+  /* 顶部区域内边距，避免触达区域贴边 */
+  padding: 0 8rpx 8rpx;
+}
+
+/* “获取方式”可点击胶囊按钮 */
+.earn-link-btn {
+  /* 行内弹性布局，文字与箭头在同一行 */
+  display: inline-flex;
+  /* 垂直方向居中 */
+  align-items: center;
+  /* 文字与箭头的间距 */
+  gap: 8rpx;
+  /* 提升可点击面积 */
+  padding: 8rpx 18rpx;
+  /* 超大圆角形成胶囊形态 */
+  border-radius: 999rpx;
+  /* 浅红描边强调可交互 */
+  border: 1rpx solid #9a9595;
+  /* 浅红背景强化按钮感 */
+  background: #f5f1f1;
+}
+
+/* 胶囊按钮按压态 */
+.earn-link-btn-hover {
+  /* 按压时降低透明度，提供点击反馈 */
+  opacity: 0.8;
+}
+
+/* “获取方式”文案 */
+.earn-link-text {
+  /* 较小字号，避免抢占余额数字视觉权重 */
+  font-size: 24rpx;
+  /* 突出可点击 */
+  color: #565454;
+  /* 提高文本可读性 */
+  line-height: 1.4;
+  /* 半粗体增强按钮文案识别 */
+  font-weight: 600;
+}
+
+/* 胶囊按钮箭头 */
+.earn-link-arrow {
+  /* 箭头略大于文字，增强引导感 */
+  font-size: 28rpx;
+  /* 紧凑行高，避免视觉偏移 */
+  line-height: 1;
+  /* 与文案同色保持一致性 */
+  color: #565454;
+}
+
+/* 余额数字行 */
+.balance-row {
+  /* 采用弹性布局横向排版数字与单位 */
+  display: flex;
+  /* 以基线对齐，保证大数字和单位对齐自然 */
+  align-items: baseline;
+  /* 居中展示 */
+  justify-content: center;
+  /* 数字与单位之间的间距 */
+  gap: 12rpx;
+  /* 与下方说明文案的距离 */
+  margin-bottom: 16rpx;
+}
+
+/* 积分余额大数字 */
+.balance-num {
+  /* 超大字号突出核心信息 */
+  font-size: 64rpx;
+  /* 加粗提高视觉优先级 */
+  font-weight: 700;
+  /* 品牌红强调数值 */
+  color: #c62828;
+}
+
+/* “积分”单位文字 */
+.balance-unit {
+  /* 单位字号小于主数值，形成层级 */
+  font-size: 28rpx;
+  /* 中灰色弱化辅助信息 */
+  color: #666;
+}
+
+/* 顶部副说明文案 */
+.sub {
+  /* 正文字号，兼顾可读性 */
+  font-size: 26rpx;
+  /* 略大的行高提升阅读舒适度 */
+  line-height: 1.5;
+  /* 两侧留白避免文案贴边 */
+  padding: 0 16rpx;
+}
+
+/* 各模块标题 */
+.section-title {
+  /* 与上下区块保持固定间距节奏 */
+  margin: 28rpx 24rpx 12rpx;
+  /* 标题字号 */
+  font-size: 28rpx;
+  /* 中灰色标题色 */
+  color: #666;
+}
+
+.intro-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.intro-desc {
+  font-size: 24rpx;
+}
+
+/* 通用列表行（用于弹窗列表） */
+.block .line {
+  /* 正文字号 */
+  font-size: 28rpx;
+  /* 行高提高可读性 */
+  line-height: 1.65;
+  /* 每行之间底部间隔 */
+  margin-bottom: 10rpx;
+}
+
+/* 列表项前置小圆点 */
+.dot {
+  /* 与文字间留出距离 */
+  margin-right: 8rpx;
+  /* 使用品牌红作为强调色 */
+  color: #c62828;
+}
+
+/* 强调文本（数字/关键词） */
+.accent {
+  /* 红色突出重点 */
+  color: #c62828;
+  /* 半粗体增强强调效果 */
+  font-weight: 600;
+}
+
+/* 空态与加载态统一样式 */
+.empty,
+.loading {
+  /* 上下左右内边距，避免内容贴边 */
+  padding: 24rpx 32rpx;
+  /* 文本居中 */
+  text-align: center;
+  /* 统一字号 */
+  font-size: 28rpx;
+}
+
+/* 流水卡片额外修正 */
+.tx-item {
+  /* 清除可能继承的上边距 */
+  margin-top: 0;
+}
+
+/* 流水顶部：描述 + 金额 */
+.tx-top {
+  /* 横向排版 */
+  display: flex;
+  /* 两端对齐 */
+  justify-content: space-between;
+  /* 顶部对齐，适配多行描述 */
+  align-items: flex-start;
+  /* 描述和金额间距 */
+  gap: 16rpx;
+}
+
+/* 流水描述 */
+.tx-desc {
+  /* 正文字号 */
+  font-size: 28rpx;
+  /* 描述占据剩余空间 */
+  flex: 1;
+}
+
+/* 流水金额（基础） */
+.tx-amt {
+  /* 金额字号略大 */
+  font-size: 30rpx;
+  /* 加粗金额 */
+  font-weight: 700;
+  /* 防止被压缩换行 */
+  flex-shrink: 0;
+}
+
+/* 收入金额 */
+.tx-amt.plus {
+  /* 绿色表示增加 */
+  color: #2e7d32;
+}
+
+/* 支出金额 */
+.tx-amt.minus {
+  /* 红色表示减少 */
+  color: #c62828;
+}
+
+/* 流水时间与类型 */
+.tx-meta {
+  /* 与上方内容拉开距离 */
+  margin-top: 10rpx;
+  /* 辅助信息小字号 */
+  font-size: 24rpx;
+}
+
+.footer-tip {
+  text-align: center;
+  font-size: 24rpx;
+  margin-top: 16rpx;
+}
+
+/* 弹窗遮罩层 */
+.earn-modal-mask {
+  /* 固定定位覆盖全屏 */
+  position: fixed;
+  /* 贴齐左边界 */
+  left: 0;
+  /* 贴齐上边界 */
+  top: 0;
+  /* 贴齐右边界 */
+  right: 0;
+  /* 贴齐下边界 */
+  bottom: 0;
+  /* 半透明黑色遮罩 */
+  background: rgba(0, 0, 0, 0.45);
+  /* 层级高于页面内容 */
+  z-index: 1000;
+  /* 使用弹性布局居中弹窗 */
+  display: flex;
+  /* 垂直居中 */
+  align-items: center;
+  /* 水平居中 */
+  justify-content: center;
+  /* 给弹窗与屏幕边缘留空隙 */
+  padding: 48rpx;
+  /* padding 计入宽高，防止溢出 */
+  box-sizing: border-box;
+}
+
+/* 弹窗主体 */
+.earn-modal {
+  /* 适配不同屏宽 */
+  width: 100%;
+  /* 最大宽度限制，避免过宽 */
+  max-width: 620rpx;
+  /* 最大高度限制，超出走滚动区 */
+  max-height: 70vh;
+  /* 白色弹窗背景 */
+  background: #fff;
+  /* 圆角卡片风格 */
+  border-radius: 16rpx;
+  /* 内边距统一控制内容间距 */
+  padding: 32rpx 28rpx 28rpx;
+  /* padding 计入尺寸 */
+  box-sizing: border-box;
+  /* 纵向布局标题/正文/按钮 */
+  display: flex;
+  /* 子元素竖向排列 */
+  flex-direction: column;
+}
+
+/* 弹窗标题 */
+.earn-modal-title {
+  /* 标题字号 */
+  font-size: 34rpx;
+  /* 标题加粗 */
+  font-weight: 700;
+  /* 标题居中 */
+  text-align: center;
+  /* 与正文区域留间距 */
+  margin-bottom: 24rpx;
+  /* 深色文字提升可读性 */
+  color: #333;
+}
+
+/* 弹窗滚动正文区 */
+.earn-modal-body {
+  /* 限制正文最大高度，超出可滚动 */
+  max-height: 48vh;
+  /* 与底部按钮留间距 */
+  margin-bottom: 24rpx;
+}
+
+/* 弹窗正文行 */
+.earn-modal-block .line {
+  /* 正文字号 */
+  font-size: 28rpx;
+  /* 行高优化阅读体验 */
+  line-height: 1.65;
+  /* 行间距 */
+  margin-bottom: 12rpx;
+  /* 文本左对齐更利于阅读长句 */
+  text-align: left;
+}
+
+/* 弹窗内圆点 */
+.earn-modal-block .dot {
+  /* 圆点与文字间距 */
+  margin-right: 8rpx;
+  /* 强调色 */
+  color: #c62828;
+}
+
+/* 弹窗内强调字 */
+.earn-modal-block .accent {
+  /* 强调色 */
+  color: #c62828;
+  /* 半粗体 */
+  font-weight: 600;
+}
+
+/* 弹窗底部按钮 */
+.earn-modal-btn {
+  /* 清除默认外边距，避免布局偏移 */
+  margin: 0 !important;
+  /* 浅灰按钮背景 */
+  background: #f5f5f5 !important;
+  /* 深灰按钮文字 */
+  color: #333 !important;
+  /* 按钮字号 */
+  font-size: 30rpx !important;
+  /* 按钮圆角 */
+  border-radius: 12rpx !important;
+}
+
+/* 去除小程序按钮默认伪元素边框 */
+.earn-modal-btn::after {
+  /* 移除默认边框线 */
+  border: none;
+}

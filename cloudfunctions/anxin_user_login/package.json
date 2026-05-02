@@ -1,0 +1,9 @@
+{
+  "name": "anxin_user_login",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/wx-cloud-client-sdk": "^1.8.6",
+    "wx-server-sdk": "~3.0.1"
+  }
+}

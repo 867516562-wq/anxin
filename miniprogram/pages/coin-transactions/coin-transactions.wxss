@@ -1,0 +1,66 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 48rpx;
+}
+
+.intro-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.intro-desc {
+  font-size: 24rpx;
+}
+
+.loading,
+.empty {
+  padding: 32rpx;
+  text-align: center;
+  font-size: 28rpx;
+}
+
+.tx-item {
+  margin-top: 0;
+}
+
+.tx-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16rpx;
+}
+
+.tx-desc {
+  font-size: 28rpx;
+  flex: 1;
+}
+
+.tx-amt {
+  font-size: 30rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.tx-amt.plus {
+  color: #2e7d32;
+}
+
+.tx-amt.minus {
+  color: #c62828;
+}
+
+.tx-meta {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+}
+
+.more-btn {
+  margin-top: 12rpx;
+}
+
+.footer-tip {
+  text-align: center;
+  font-size: 24rpx;
+  margin-top: 16rpx;
+}

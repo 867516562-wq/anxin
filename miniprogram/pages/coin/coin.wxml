@@ -1,0 +1,65 @@
+<view class="page safe-bottom">
+  <view class="hero card">
+    <view class="hero-top">
+      <view class="earn-link-btn" bindtap="onOpenEarnModal" hover-class="earn-link-btn-hover">
+        <text class="earn-link-text">{{t.earnLink}}</text>
+        <text class="earn-link-arrow">{{t.earnArrow}}</text>
+      </view>
+    </view>
+    <view class="balance-row">
+      <text class="balance-num">{{balance}}</text>
+      <text class="balance-unit">{{t.balanceUnit}}</text>
+    </view>
+    <view class="muted sub">{{t.heroSub}}</view>
+  </view>
+
+  <view class="section-title">{{t.sectionTx}}</view>
+  <view class="card intro">
+    <view class="intro-title">{{txIntroTitle}}</view>
+    <view class="muted intro-desc">{{t.introDesc}}</view>
+  </view>
+  <view class="muted empty" wx:if="{{!loading && transactions.length === 0}}">
+    {{txEmptyText}}
+  </view>
+  <view class="loading muted" wx:if="{{loading}}">{{c.loading}}</view>
+  <block wx:for="{{transactions}}" wx:key="id">
+    <view class="card tx-item">
+      <view class="tx-top">
+        <text class="tx-desc">{{item.desc}}</text>
+        <text class="tx-amt {{item.isPlus ? 'plus' : 'minus'}}">{{item.amountText}}</text>
+      </view>
+      <view class="muted tx-meta">{{item.timeText}} · {{item.typeLabel}}</view>
+    </view>
+  </block>
+  <view class="loading muted" wx:if="{{!loading && loadingMore}}">{{c.loadingMore}}</view>
+  <view class="muted footer-tip" wx:if="{{!loading && !hasMore && transactions.length > 0}}">
+    {{txFooterTip}}
+  </view>
+
+  <view class="earn-modal-mask" wx:if="{{showEarnModal}}" catchtap="onCloseEarnModal">
+    <view class="earn-modal" catchtap="onEarnModalPanelTap">
+      <view class="earn-modal-title">{{t.earnModalTitle}}</view>
+      <scroll-view scroll-y class="earn-modal-body">
+        <view class="earn-modal-block">
+          <view class="line">
+            <text class="dot">·</text>
+            {{t.earnLineDailyPrefix}}<text class="accent">+{{checkinAmount}}</text>{{t.earnLineDailyMid}}
+          </view>
+          <view class="line" wx:if="{{welcomeBonus > 0}}">
+            <text class="dot">·</text>
+            {{t.earnLineWelcomePrefix}}<text class="accent">+{{welcomeBonus}}</text>{{t.earnLineWelcomeSuffix}}
+          </view>
+          <view class="line muted">
+            <text class="dot">·</text>
+            {{t.earnLineAdPrefix}}<text class="accent">{{adRewardAmount}}</text>{{t.earnLineAdSuffix}}{{adDisabledHint}}{{t.earnLineAdClose}}
+          </view>
+          <view class="line">
+            <text class="dot">·</text>
+            {{t.earnLineFeedback}}
+          </view>
+        </view>
+      </scroll-view>
+      <button class="earn-modal-btn" bindtap="onCloseEarnModal">{{t.earnModalOk}}</button>
+    </view>
+  </view>
+</view>

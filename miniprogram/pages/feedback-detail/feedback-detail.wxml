@@ -1,0 +1,19 @@
+<view class="page safe-bottom">
+  <view wx:if="{{loading}}" class="muted state-pad">{{c.loading}}</view>
+  <view wx:elif="{{errorText}}" class="muted state-pad">{{errorText}}</view>
+  <block wx:else>
+    <view class="card">
+      <view class="section-label muted">{{t.myFeedback}}</view>
+      <text class="section-body">{{detail.content}}</text>
+      <view class="section-meta muted">{{timeText}}</view>
+    </view>
+    <view class="card" wx:if="{{detail.status === 'replied'}}">
+      <view class="section-label muted">{{t.adminReply}}</view>
+      <text class="section-body">{{detail.adminReply || t.noReplyBody}}</text>
+    </view>
+    <view class="card" wx:else>
+      <view class="section-label muted">{{t.adminReply}}</view>
+      <text class="section-body muted">{{t.pendingReply}}</text>
+    </view>
+  </block>
+</view>

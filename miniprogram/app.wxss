@@ -1,0 +1,30 @@
+page {
+  font-size: 32rpx;
+  color: #333;
+  background: #f5f5f5;
+  box-sizing: border-box;
+}
+
+.safe-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #e53935, #c62828);
+  color: #fff;
+  border-radius: 12rpx;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx 32rpx;
+  margin: 24rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.06);
+}
+
+.muted {
+  color: #888;
+  font-size: 26rpx;
+}

@@ -1,0 +1,67 @@
+{
+  "_comment": "非权威、仅示例：本文件用于对齐云库文档字段形状与本地参考数值，不等同于线上配置。实际生效以云数据库集合 anxin_config 中 type 为 coin 的文档为准。执行 npm run sync:coin 时不会把本字段写入云函数 coin-config.json；若将整份文档导入云库，可保留或删除 _comment，云函数只读取业务字段。",
+  "_id": "coin",
+  "type": "coin",
+  "CHECKIN_DAILY_AMOUNT": 5,
+  "AD_REWARD_PER_VIDEO_AMOUNT": 10,
+  "WELCOME_BONUS_AMOUNT": 0,
+  "TRANSACTION_HISTORY_MONTHS": 3,
+  "TRANSACTION_PAGE_SIZE": 10,
+  "TRACK_EXCHANGE_VALID_HOURS": 1,
+  "EXCHANGE_ITEMS": [
+    {
+      "id": "temp_trajectory_7d",
+      "name": "查看7天轨迹（1小时内有效）",
+      "cost": 15,
+      "enabled": true
+    },
+    {
+      "id": "temp_trajectory_14d",
+      "name": "查看14天轨迹（1小时内有效）",
+      "cost": 25,
+      "enabled": true
+    },
+    {
+      "id": "temp_trajectory_30d",
+      "name": "查看最近30天轨迹（1小时内有效）",
+      "cost": 40,
+      "enabled": true
+    },
+    {
+      "id": "add_charge_slot_once",
+      "name": "新增1个被监护人名额",
+      "cost": 100,
+      "enabled": true
+    },
+    {
+      "id": "point_nav_1h",
+      "name": "地图导航能力（1小时）",
+      "cost": 20,
+      "enabled": true
+    },
+    {
+      "id": "member_short_1h",
+      "name": "短期会员（1小时）",
+      "cost": 50,
+      "enabled": true
+    },
+    {
+      "id": "member_short_1d",
+      "name": "短期会员（1天）",
+      "cost": 150,
+      "enabled": true
+    },
+    {
+      "id": "member_short_7d",
+      "name": "短期会员（7天）",
+      "cost": 500,
+      "enabled": true
+    },
+    {
+      "id": "member_short_30d",
+      "name": "短期会员（30天）",
+      "cost": 1000,
+      "enabled": true
+    }
+  ]
+}

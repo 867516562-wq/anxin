@@ -1,0 +1,24 @@
+<view class="page safe-bottom">
+  <view wx:if="{{loading}}" class="muted state-pad">{{c.loading}}</view>
+  <view wx:elif="{{!list.length}}" class="muted state-pad">{{t.empty}}</view>
+  <block wx:else>
+    <view
+      wx:for="{{list}}"
+      wx:key="feedbackId"
+      class="card fb-item"
+      data-id="{{item.feedbackId}}"
+      bindtap="onItemTap"
+    >
+      <view class="fb-item-top">
+        <text class="fb-time">{{item.timeText}}</text>
+        <view class="fb-status-wrap">
+          <view wx:if="{{item.showUnreadDot}}" class="fb-dot" />
+          <text class="fb-status {{item.status === 'replied' ? 'fb-status--replied' : ''}}">
+            {{item.status === 'replied' ? t.statusReplied : t.statusSubmitted}}
+          </text>
+        </view>
+      </view>
+      <text class="fb-preview">{{item.preview}}</text>
+    </view>
+  </block>
+</view>

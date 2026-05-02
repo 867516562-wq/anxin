@@ -1,0 +1,157 @@
+<view class="page safe-bottom">
+  <view class="header card {{onboardingVisible && onboardingStepId === 'mine_profile' ? 'guide-target' : ''}}">
+    <view class="profile-row">
+      <button
+        wx:if="{{isGuest}}"
+        class="avatar-btn"
+        bindtap="onNeedAuthTap"
+      >
+        <image wx:if="{{avatarUrl}}" class="avatar" src="{{avatarUrl}}" mode="aspectFill" />
+        <view wx:else class="avatar ph">{{nicknameInitial}}</view>
+      </button>
+      <button
+        wx:else
+        class="avatar-btn"
+        open-type="chooseAvatar"
+        bindchooseavatar="onChooseAvatarWechat"
+      >
+        <image wx:if="{{avatarUrl}}" class="avatar" src="{{avatarUrl}}" mode="aspectFill" />
+        <view wx:else class="avatar ph">{{nicknameInitial}}</view>
+      </button>
+      <view class="profile-text">
+        <view class="nick-line">
+          <view class="nick-edit-area" bindtap="{{isGuest ? 'onNeedAuthTap' : 'onNicknameTap'}}">
+            <text class="nick-text">{{nickname}}</text>
+          </view>
+          <button wx:if="{{!isGuest}}" class="id-copy-btn" size="mini" bindtap="onCopyId">复制编号</button>
+        </view>
+      </view>
+    </view>
+    <view class="id-row" wx:if="{{!isGuest}}">
+      <view class="member-summary-row">
+        <view class="member-summary-left">
+          <view class="member-plan-row">
+            <view class="member-plan">{{planName}}</view>
+            <image
+              class="member-rights-icon"
+              src="/image/wenhao.png"
+              mode="aspectFit"
+              catchtap="onOpenMemberRightsModal"
+            />
+          </view>
+          <view class="muted" wx:if="{{endText}}">{{m.validUntil}}{{endText}}</view>
+          <view class="muted" wx:else>{{m.notPaidMember}}</view>
+        </view>
+        <button class="member-exchange-btn" size="mini" type="warn" bindtap="onMemberExchangeTap">
+          {{isMember ? m.renewMember : m.openMember}}
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <view class="card coin-card">
+    <view class="sign-row">
+      <view class="sign-left">
+        <text class="sign-title">{{t.signTitle}}</text>
+        <text class="muted sign-sub">+{{checkinAmount}}{{t.signSubSuffix}}</text>
+      </view>
+      <button
+        class="mine-sign-btn {{canCheckinToday ? '' : 'mine-sign-btn--done'}}"
+        type="default"
+        size="mini"
+        disabled="{{!canCheckinToday}}"
+        hover-class="{{canCheckinToday ? 'mine-sign-btn-hover' : 'mine-sign-btn-hover-none'}}"
+        catchtap="onCheckinTap"
+      >
+        {{canCheckinToday ? t.signDo : t.signDone}}
+      </button>
+    </view>
+    <view class="coin-divider" />
+    <view class="coin-menu {{onboardingVisible && onboardingStepId === 'mine_transactions' ? 'guide-target guide-target-focus' : ''}}" bindtap="goCoin">
+      <view class="menu-row">
+        <text class="menu-t">{{t.menuCoin}}</text>
+        <view class="menu-right">
+          <text class="coin-num">{{coinBalanceText}}</text>
+          <image
+            wx:if="{{coinBalanceText !== '—'}}"
+            class="coin-suffix-icon"
+            src="/image/coin.png"
+            mode="aspectFit"
+          />
+          <text class="arrow">›</text>
+        </view>
+      </view>
+      <text class="muted menu-desc">{{t.menuCoinDesc}}</text>
+    </view>
+    <view class="coin-divider" />
+    <view class="exchange-menu {{onboardingVisible && onboardingStepId === 'mine_exchange' ? 'guide-target guide-target-focus' : ''}}" bindtap="goExchange">
+      <view class="menu-row">
+        <text class="menu-t">{{t.menuExchange}}</text>
+        <text class="arrow">›</text>
+      </view>
+      <text class="muted menu-desc">{{t.menuExchangeDesc}}</text>
+    </view>
+  </view>
+
+  <view class="card feedback-entry-card {{onboardingVisible && onboardingStepId === 'mine_feedback' ? 'guide-target' : ''}}" bindtap="goFeedback">
+    <view class="menu-row">
+      <text class="menu-t">{{t.menuFeedback}}</text>
+      <text class="arrow">›</text>
+    </view>
+    <text class="muted menu-desc">{{t.menuFeedbackDesc}}</text>
+  </view>
+
+  <view class="member-rights-modal-mask" wx:if="{{showMemberRightsModal}}" catchtap="onCloseMemberRightsModal">
+    <view class="member-rights-modal" catchtap="noop">
+      <view class="member-rights-title">{{m.sectionRights}}</view>
+      <view class="member-rights-line"><text class="dot">·</text> {{m.line1}}</view>
+      <view class="member-rights-line"><text class="dot">·</text> {{m.line2}}</view>
+      <view class="member-rights-line"><text class="dot">·</text> {{m.line3}}</view>
+      <view class="member-rights-line"><text class="dot">·</text> {{m.line4}}</view>
+      <button class="member-rights-close-btn" bindtap="onCloseMemberRightsModal">{{m.memberExchangeConfirmCancel}}</button>
+    </view>
+  </view>
+
+  <view class="nickname-modal-mask" wx:if="{{showNicknameModal}}" catchtap="onCloseNicknameModal">
+    <view class="nickname-modal" catchtap="noop">
+      <view class="nickname-modal-title">{{t.nicknameModalTitle}}</view>
+      <view class="nickname-input-row">
+        <input
+          class="nickname-input"
+          value="{{nicknameDraft}}"
+          placeholder="{{t.nicknamePlaceholder}}"
+          maxlength="24"
+          bindinput="onNicknameInput"
+          focus
+        />
+        <text class="nickname-count {{nicknameOverLimit ? 'nickname-count-over' : ''}}">{{nicknameCount}}/{{nicknameMax}}</text>
+      </view>
+      <view class="nickname-actions">
+        <button class="nickname-cancel-btn" bindtap="onCloseNicknameModal">取消</button>
+        <button
+          class="nickname-confirm-btn"
+          type="warn"
+          disabled="{{nicknameOverLimit || nicknameCount === 0}}"
+          bindtap="onConfirmNicknameModal"
+        >
+          确认
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <view class="coach-mask" wx:if="{{onboardingVisible}}">
+    <view class="coach-bubble coach-bubble-mine" style="{{onboardingBubbleStyle}}" catchtap="noop">
+      <view
+        class="coach-arrow {{onboardingArrowDirection === 'down' ? 'coach-arrow-down' : 'coach-arrow-up'}}"
+        style="{{onboardingArrowStyle}}"
+      ></view>
+      <view class="coach-title">{{onboardingTitle}}</view>
+      <view class="coach-content">{{onboardingContent}}</view>
+      <view class="coach-actions">
+        <button class="coach-skip" size="mini" bindtap="onOnboardingSkip">跳过</button>
+        <button class="coach-next" size="mini" type="warn" bindtap="onOnboardingNext">{{onboardingNextText}}</button>
+      </view>
+    </view>
+  </view>
+</view>

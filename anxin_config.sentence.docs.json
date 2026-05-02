@@ -1,0 +1,525 @@
+[
+  {
+    "type": "sentence",
+    "key": "app",
+    "content": {
+      "tabReport": "报平安",
+      "tabCharges": "监护列表",
+      "tabMine": "我的",
+      "nav": {
+        "report": "报平安",
+        "charges": "监护列表",
+        "mine": "我的",
+        "guardians": "我的监护人",
+        "coin": "积分",
+        "coinExchange": "积分兑换",
+        "coinTransactions": "积分流水",
+        "relationPending": "关系申请处理",
+        "auth": "授权注册",
+        "feedback": "反馈",
+        "feedbackList": "反馈记录",
+        "feedbackDetail": "反馈详情"
+      }
+    }
+  },
+  {
+    "type": "sentence",
+    "key": "common",
+    "content": {
+      "loading": "加载中…",
+      "loadingMore": "加载更多中…",
+      "loadFailed": "加载失败",
+      "tipTitle": "提示",
+      "familyDefault": "家人",
+      "userNicknameDefault": "云沐用户",
+      "nicknameInitialDefault": "云沐",
+      "counterpartyDefault": "对方",
+      "copied": "已复制编号",
+      "saved": "已保存",
+      "saveFailedTitle": "保存失败",
+      "saveFailedContent": "请稍后重试",
+      "locating": "定位中…",
+      "uploading": "上传中…",
+      "unknownTime": "未知时间",
+      "unknown": "未知",
+      "noAddress": "无地址信息",
+      "paramError": "参数错误",
+      "networkPoorHint": "网络似乎不给力，请稍后重试"
+    }
+  },
+  {
+    "type": "sentence",
+    "key": "auth",
+    "content": {
+      "title": "欢迎使用云沐伴行",
+      "desc": "请先选择头像、填写昵称（使用微信提供的头像与昵称能力）；不选择或不填写则使用默认昵称与无头像。",
+      "btnAuthorize": "授权并注册",
+      "nicknamePlaceholderRegister": "填写昵称（可从微信资料同步）",
+      "userInfoDesc": "用于创建账号并展示昵称头像",
+      "registerFailed": "注册失败，请稍后重试",
+      "registerSuccess": "注册成功",
+      "authIncompleteTitle": "提示",
+      "authIncompleteContent": "未完成授权，暂无法使用"
+    }
+  },
+  {
+    "type": "sentence",
+    "key": "charges",
+    "content": {
+      "relationTitle": "邀请家人",
+      "relationDesc": "点击弹出邀请窗口，分享给微信好友",
+      "inviteModalClose": "关闭",
+      "pendingNotice": "您有新的家人关系绑定申请待处理",
+      "pendingGo": "去处理",
+      "empty": "暂无监护关系。请先在顶部「家人关系」中发起绑定。",
+      "sectionGuardians": "我的监护人",
+      "guardianSub": "可向您接收平安上报",
+      "sectionExpand": "展开",
+      "sectionCollapse": "收起",
+      "sectionCollapsedLead": "共",
+      "sectionCollapsedGuardiansTail": "位监护人，可展开查看",
+      "sectionCollapsedChargesTail": "位被监护人，可展开查看",
+      "sectionCharges": "我的被监护人",
+      "chargeLastPrefix": "最近上报：",
+      "noReportYet": "暂无上报记录",
+      "viewTrackBtn": "查看轨迹",
+      "requireShareBtn": "要求上报",
+      "remarkModalTitle": "修改备注",
+      "remarkPlaceholder": "请输入备注（最多30字）",
+      "remarkSaved": "备注已保存",
+      "openDetailFailed": "无法打开详情",
+      "unbindFailed": "无法解除绑定",
+      "unbindDetailCharge": "解除后您将无法继续查看对方的轨迹与位置。",
+      "unbindDetailGuardian": "解除后对方将无法继续接收您的位置上报。",
+      "unbindModalTitle": "确认解除绑定",
+      "unbindModalContent": "确定要与「{nickname}」解除绑定吗？{detail}",
+      "unbindConfirm": "确定解除",
+      "unbindSuccess": "已解除绑定",
+      "unbindFail": "解除失败",
+      "emptyGuardiansBlock": "暂无监护人。可点击上方「邀请家人」邀请对方成为您的监护人。",
+      "emptyChargesBlock": "暂无被监护人。可点击上方「邀请家人」邀请对方成为您的被监护人。",
+      "guardianHelpIntroTitle": "监护功能说明",
+      "guardianHelpIntroBody": "您可以向被监护人发起「要求上报」，对方通过分享卡片即可报平安；也可为每位被监护人打开「查看轨迹」，按时间浏览其出行路线。",
+      "guardianHelpViewGuide": "查看指引",
+      "guardianHelpGotIt": "我知道了"
+    }
+  },
+  {
+    "type": "sentence",
+    "key": "guardians",
+    "content": {
+      "empty": "暂无监护人。可请家人在「家人关系」中绑定您为被监护人。"
+    }
+  },
+  {
+    "type": "sentence",
+    "key": "relation",
+    "content": {
+      "sectionInvite": "一键邀请家人",
+      "inviteHint": "可直接分享给微信好友，好友点卡片后可确认邀请。",
+      "shareBeGuardian": "邀请对方成为我的监护人",
+      "shareBeCharge": "邀请对方成为我的被监护人",
+      "applyCreated": "已生成待确认申请",
+      "applyFailContent": "处理分享邀请失败",
+      "chargeSlotFullGuideTitle": "被监护人名额已满",
+      "chargeSlotFullGuideContent": "您当前能监护的人数已达上限，无法继续此操作。请前往「积分兑换」使用积分兑换「新增被监护人名额」后再试。",
+      "chargeSlotFullGoExchange": "去兑换",
+      "chargeSlotFullKnow": "知道了",
+      "chargeSlotFullInviterContent": "邀请人当前可绑定的被监护人已达上限，暂时无法建立关系。请提醒对方前往「积分兑换」兑换更多名额后，再重新发起邀请。",
+      "shareTitleBeCharge": "{name}邀请你成为TA的被监护人",
+      "shareTitleBeGuardian": "{name}邀请你成为TA的监护人",
+      "inviteRejectedTitle": "邀请处理情况",
+      "inviteRejectedBody": "您此前已拒绝该邀请。若需建立关系，请让对方重新发起一次新的分享。"
+    }
+  },
+  {
+    "type": "sentence",
+    "key": "relationPending",
+    "content": {
+      "empty": "暂无待处理申请",
+      "otherPrefix": "对方：",
+      "agree": "同意",
+      "reject": "拒绝",
+      "processed": "已处理",
+      "operateFail": "操作失败",
+      "backToHome": "回到首页"
+    }
+  },
+  {
+    "type": "sentence",
+    "key": "report",
+    "content": {
+      "lastReportLabel": "最近一次上报",
+      "mainBtn": "报平安",
+      "subHint": "点击后将自动获取当前位置并通知监护人",
+      "guardianHintWithCount": "当前有 {count} 位家人可收到您的位置",
+      "guardianHintNone": "绑定监护人后，上报会通知对方",
+      "strangerDefault": "该用户",
+      "notGuardianContent": "{name}不是您的监护人，是否需要将他添加到您的监护人列表中？",
+      "confirmOk": "确定",
+      "confirmCancel": "取消",
+      "applySubmitted": "已提交申请",
+      "applyDuplicate": "已在申请中，无需重复提交",
+      "applyFail": "提交申请失败",
+      "reportSuccess": "已上报",
+      "reportSuccessNoGuardianTitle": "位置已记录",
+      "reportSuccessNoGuardianBody": "当前没有监护人可接收您的位置通知。请到「监护列表」邀请家人成为您的监护人。",
+      "reportSuccessNoGuardianOk": "知道了",
+      "sharedGuardianNotBoundContent": "{name}（编号：{guardianId}）并不是你的监护人，无法收到你的上报信息。若需要TA收到上报，请前往「监护列表-邀请家人」先完成家人关系绑定。",
+      "sharedGuardianNotBoundOk": "我知道了",
+      "reportFail": "上报失败，请检查定位权限与网络",
+      "needLocationTitle": "需要位置权限",
+      "needLocationContent": "请在设置中允许使用位置信息，以便向家人上报位置。",
+      "goSettings": "去设置",
+      "systemLocationOffTitle": "请先开启定位开关",
+      "systemLocationOffContent": "检测到系统定位服务未开启。请先打开手机系统定位开关，并允许微信使用定位后，再点击“报平安”。"
+    }
+  },
+  {
+    "type": "sentence",
+    "key": "mine",
+    "content": {
+      "myIdLabel": "我的编号",
+      "copyBtn": "复制",
+      "signTitle": "每日签到",
+      "signSubSuffix": " 积分/天",
+      "signDo": "签到",
+      "signDone": "已签",
+      "menuCoin": "积分",
+      "coinSuffix": "",
+      "menuCoinDesc": "点击查看积分流水",
+      "menuExchange": "积分兑换",
+      "menuExchangeDesc": "点击使用积分兑换权益",
+      "nicknameModalTitle": "修改昵称",
+      "nicknamePlaceholder": "请输入昵称",
+      "nicknameEmpty": "昵称不能为空",
+      "avatarNotChosen": "未选择头像",
+      "uploadDisabled": "无法上传",
+      "uploadFailTitle": "上传失败",
+      "uploadFailContent": "请检查云存储是否已开通",
+      "checkinDone": "今日已签到",
+      "checkinSuccess": "签到成功",
+      "checkinFail": "签到失败",
+      "menuFeedback": "意见反馈",
+      "menuFeedbackDesc": "提交问题与建议，查看处理进度"
+    }
+  },
+  {
+    "type": "sentence",
+    "key": "feedbackPage",
+    "content": {
+      "recordsBtn": "反馈记录",
+      "placeholder": "请描述您遇到的问题或建议（最多500字）",
+      "submitBtn": "提交反馈",
+      "emptyHint": "请先输入反馈内容",
+      "submitOk": "提交成功",
+      "submitFail": "提交失败"
+    }
+  },
+  {
+    "type": "sentence",
+    "key": "feedbackListPage",
+    "content": {
+      "empty": "暂无反馈记录",
+      "statusSubmitted": "已提交",
+      "statusReplied": "已回复"
+    }
+  },
+  {
+    "type": "sentence",
+    "key": "feedbackDetailPage",
+    "content": {
+      "myFeedback": "我的反馈",
+      "adminReply": "官方回复",
+      "pendingReply": "管理员尚未回复，请耐心等待",
+      "noReplyBody": "（暂无文字回复）",
+      "missingId": "参数错误"
+    }
+  },
+  {
+    "type": "sentence",
+    "key": "coinPage",
+    "content": {
+      "earnLink": "获取方式",
+      "earnArrow": "›",
+      "balanceUnit": "积分",
+      "heroSub": "做任务积累积分，兑换更多监护权益（部分兑换待支付联调后开放）",
+      "sectionTx": "最近流水",
+      "introTitle": "最近{months}个月流水",
+      "introDesc": "下拉可刷新，滑动到底部自动加载更多。",
+      "emptyTx": "最近{months}个月暂无流水记录",
+      "footerTip": "已展示最近{months}个月全部流水",
+      "earnModalTitle": "获取方式",
+      "earnLineDailyPrefix": "每日签到：在「我的」页面签到，",
+      "earnLineDailyMid": " 积分/天",
+      "earnLineWelcomePrefix": "新用户欢迎礼：",
+      "earnLineWelcomeSuffix": "（仅发放一次）",
+      "earnLineAdPrefix": "激励视频：每完整观看一条可得 ",
+      "earnLineAdSuffix": " 积分（",
+      "earnLineAdClose": "）",
+      "earnLineFeedback": "提交反馈意见被采纳后，可获得相应的积分奖励。",
+      "earnModalOk": "我知道了"
+    }
+  },
+  {
+    "type": "sentence",
+    "key": "coinTransactionsPage",
+    "content": {
+      "introTitle": "最近{months}个月流水",
+      "introDesc": "下拉可刷新，点击底部按钮继续加载更多。",
+      "emptyTx": "最近{months}个月暂无流水记录",
+      "loadMoreBtn": "点击查看更多流水",
+      "footerTip": "已展示最近{months}个月全部流水"
+    }
+  },
+  {
+    "type": "sentence",
+    "key": "coinExchange",
+    "content": {
+      "balanceLabel": "当前积分余额",
+      "unit": "",
+      "summaryDesc": "轨迹类兑换有效期为 1 小时，请在兑换后尽快查看。",
+      "emptyItems": "暂无可兑换商品",
+      "costSuffix": "",
+      "exchangeBtn": "立即兑换",
+      "confirmTitle": "确认兑换",
+      "confirmContent": "确定使用{cost}积分兑换「{name}」吗？",
+      "confirmOk": "确认兑换",
+      "confirmCancel": "取消",
+      "exchangeSuccess": "兑换成功",
+      "failTitle": "兑换失败",
+      "failContent": "请稍后重试",
+      "exchangeItemRemark": {
+        "temp_trajectory_7d": "兑换成功后 1 小时内可查看该被监护人近 7 天轨迹；可与更长窗口叠加，取较大范围。",
+        "temp_trajectory_14d": "兑换成功后 1 小时内可查看该被监护人近 14 天轨迹；可与更长窗口叠加，取较大范围。",
+        "temp_trajectory_30d": "兑换成功后 1 小时内可查看该被监护人近 30 天轨迹；可与更长窗口叠加，取较大范围。",
+        "add_charge_slot_once": "为当前账号永久增加 1 个可绑定的被监护人名额。",
+        "point_nav_1h": "兑换成功后 1 小时内，可在被监护人位置详情中点击上报记录打开腾讯地图导航；可多次兑换顺延结束时间。",
+        "member_short_1h": "开通短期会员 1 小时：含近30天轨迹查看、地图导航等会员能力。",
+        "member_short_1d": "开通短期会员 1 天：含近30天轨迹查看、地图导航等会员能力。",
+        "member_short_7d": "开通短期会员 7 天：含近30天轨迹查看、地图导航等会员能力。",
+        "member_short_30d": "开通短期会员 30 天：含近30天轨迹查看、地图导航等会员能力。"
+      },
+      "exchangeItemActiveUntilTrajectory": "当前扩展轨迹查看权益有效期至 {until}。",
+      "exchangeItemActiveUntilPointNav": "当前地图导航权益有效期至 {until}。",
+      "exchangeItemActiveSlotPermanent": "您已通过积分获得过额外被监护人名额（长期有效，无到期时间）。",
+      "exchangeItemIncludedByMember": "当前会员有效期内已包含该权益{suffix}",
+      "exchangeBtnIncluded": "会员已包含"
+    }
+  },
+  {
+    "type": "sentence",
+    "key": "member",
+    "content": {
+      "validUntil": "有效期至 ",
+      "notPaidMember": "当前未开通云沐会员",
+      "openMember": "开通",
+      "renewMember": "续期",
+      "memberExchangeTitle": "积分兑换会员",
+      "memberExchangeConfirmTitle": "确认兑换会员",
+      "memberExchangeConfirmOk": "确认兑换",
+      "memberExchangeConfirmCancel": "取消",
+      "memberExchangeSuccess": "会员兑换成功",
+      "memberExchangeFailTitle": "兑换失败",
+      "memberExchangeFailContent": "请稍后重试",
+      "sectionRights": "会员权益说明",
+      "line1": "可查看近30天轨迹",
+      "line2": "每日签到获取双倍积分",
+      "line3": "点击上报记录可打开腾讯地图，一键导航/打车",
+      "line4": "家庭会员:一人兑换，多人共享权益(敬请期待)"
+    }
+  },
+  {
+    "type": "sentence",
+    "key": "chargeDetail",
+    "content": {
+      "guideDefault": "可使用积分兑换查看7天 / 14天 / 最近30天轨迹（每次兑换{hours}小时内有效）。",
+      "memberGuideDesc": "会员有效期内已包含最近30天轨迹，无需再使用积分兑换。",
+      "exchangeGuideDesc": "当前已开通扩展轨迹查看，可在有效期内直接查看对应范围轨迹。",
+      "memberGuideActivePrefix": "当前会员有效期内可查看",
+      "memberGuideActiveMid": "轨迹（有效期至：",
+      "memberGuideActiveSuffix": "）。",
+      "guideActivePrefix": "扩展轨迹权限生效中（有效期至：",
+      "guideActiveSuffix": "），如仍不够用可继续兑换更长轨迹。",
+      "goExchange": "去兑换查看更多",
+      "mapSummaryPrefix": "轨迹点 ",
+      "mapSummaryMid": " 个 · 最近上报 ",
+      "mapEmpty": "暂无可绘制轨迹点",
+      "emptyFallback": "暂无数据",
+      "exchangeModalTitle": "请选择兑换项",
+      "exchangeModalCancel": "取消",
+      "navFallback": "位置详情",
+      "trackGuideTitle": "当前仅可查看近24小时轨迹",
+      "noExchangeTrack": "当前暂无可兑换轨迹权益",
+      "triggerRespond": "响应要求",
+      "triggerActive": "主动上报",
+      "triggerFallback": "上报",
+      "windowApproxMonth": "最近30天",
+      "windowApprox14d": "近14天",
+      "windowApprox7d": "近7天",
+      "windowApproxHours": "近{h}小时",
+      "calloutRecentPrefix": "最近: ",
+      "mapTitleWithNickname": "{nickname} · {label}",
+      "mapTitleNoNickname": "{label}位置",
+      "mapCanvasTitlePattern": "轨迹地图（{label}）",
+      "listTipPattern": "以下为{label}内的上报，按时间从新到旧排列",
+      "emptyTrackPattern": "{label}内暂无上报记录",
+      "accessGrantedPattern": "当前已可查看{label}轨迹",
+      "accessDeniedShort": "当前仅可查看近24小时轨迹",
+      "listTapHint": "点击上报卡片直接打开腾讯地图导航（会员或积分兑换后可用）。",
+      "pointMapTitle": "上报位置",
+      "upsellMapTitle": "解锁地图能力",
+      "upsellMapBody": "会员可点击上报记录打开腾讯地图导航；您可使用积分兑换 1 小时该能力。",
+      "upsellMapBodyMember": "当前会员有效期内已包含地图导航能力，可直接点击上报记录打开腾讯地图导航。",
+      "upsellMemberBtn": "开通会员",
+      "upsellMemberIncludedBtn": "会员已包含",
+      "upsellCoinBtn": "使用{cost}积分开通1小时",
+      "upsellCancel": "取消",
+      "noLocationToast": "该条记录无坐标",
+      "coinUnlockPointNavTitle": "确认兑换",
+      "coinUnlockPointNavContent": "使用{cost}积分兑换「{name}」，开通 1 小时地图导航能力？",
+      "upsellGoMemberToast": "已切换到「我的」，请在本页查看会员说明"
+    }
+  },
+  {
+    "type": "sentence",
+    "key": "coin",
+    "content": {
+      "exchangeItemName": {
+        "temp_trajectory_7d": "查看7天轨迹（1小时内有效）",
+        "temp_trajectory_14d": "查看14天轨迹（1小时内有效）",
+        "temp_trajectory_30d": "查看最近30天轨迹（1小时内有效）",
+        "add_charge_slot_once": "新增1个被监护人名额",
+        "point_nav_1h": "地图导航能力（1小时）",
+        "member_short_1h": "短期会员（1小时）",
+        "member_short_1d": "短期会员（1天）",
+        "member_short_7d": "短期会员（7天）",
+        "member_short_30d": "短期会员（30天）"
+      },
+      "transactionType": {
+        "checkin": "签到",
+        "ad_reward": "看视频奖励",
+        "exchange": "兑换消费",
+        "gift": "系统赠送",
+        "refund": "退回",
+        "other": "变动"
+      }
+    }
+  },
+  {
+    "type": "sentence",
+    "key": "membership",
+    "content": {
+      "planLabel": {
+        "none": "基础版",
+        "month": "云沐会员（月付）",
+        "year": "云沐会员（年付）",
+        "family": "家庭会员",
+        "short": "短期会员体验"
+      },
+      "paymentDisabledHint": "当前仅支持使用积分兑换会员。",
+      "adDisabledHint": "激励视频广告接入后，可按规则获得积分；当前仅支持每日签到等方式。"
+    }
+  },
+  {
+    "type": "sentence",
+    "key": "biz",
+    "content": {
+      "requireShareTitleTemplate": "{guardianName}邀请你报平安啦~"
+    }
+  },
+  {
+    "type": "onboarding",
+    "key": "steps",
+    "content": [
+      {
+        "id": "report_tap",
+        "page": "report",
+        "title": "新手指引 1/6",
+        "content": "在报平安页面，点击中间的「报平安」按钮即可上报当前位置。"
+      },
+      {
+        "id": "charges_invite",
+        "page": "charges",
+        "title": "新手指引 2/6",
+        "content": "在监护列表页面，点击「邀请家人」可邀请家人成为你的监护人或被监护人。"
+      },
+      {
+        "id": "mine_profile",
+        "page": "mine",
+        "title": "新手指引 3/6",
+        "content": "在我的页面，你可以点击头像和昵称修改个人资料。"
+      },
+      {
+        "id": "mine_transactions",
+        "page": "mine",
+        "title": "新手指引 4/6",
+        "content": "在我的页面，点击「积分」可查看积分流水明细。"
+      },
+      {
+        "id": "mine_exchange",
+        "page": "mine",
+        "title": "新手指引 5/6",
+        "content": "在我的页面，点击「积分兑换」可以使用积分兑换权益。"
+      },
+      {
+        "id": "mine_feedback",
+        "page": "mine",
+        "title": "新手指引 6/6",
+        "content": "在我的页面，点击「意见反馈」提交建议，若被采纳可获得积分奖励。"
+      }
+    ]
+  },
+  {
+    "type": "charges_guide",
+    "key": "steps",
+    "content": {
+      "steps": [
+        {
+          "id": "cg_remark",
+          "page": "charges",
+          "title": "监护指引 1/7",
+          "content": "在列表第一位被监护人昵称右侧，点击铅笔图标即可为对方设置备注，方便您一眼认出是谁。"
+        },
+        {
+          "id": "cg_unbind",
+          "page": "charges",
+          "title": "监护指引 2/7",
+          "content": "在卡片操作区最右侧的删除图标上点击，可解除与该被监护人的绑定；解除后您将无法继续查看其轨迹与位置。"
+        },
+        {
+          "id": "cg_require",
+          "page": "charges",
+          "title": "监护指引 3/7",
+          "content": "点「要求上报」会向对方发送分享卡片，提醒 TA 报平安，对方打开卡片即可按提示完成上报。"
+        },
+        {
+          "id": "cg_track",
+          "page": "charges",
+          "title": "监护指引 4/7",
+          "content": "点「查看轨迹」可进入该被监护人的轨迹详情页，按时间查看历史位置与路线。"
+        },
+        {
+          "id": "cg_exchange",
+          "page": "charge-detail",
+          "title": "监护指引 5/7",
+          "content": "页首权益说明卡片内可使用积分兑换更长查看时长等权益，兑换成功后可浏览更多历史轨迹。"
+        },
+        {
+          "id": "cg_map",
+          "page": "charge-detail",
+          "title": "监护指引 6/7",
+          "content": "被监护人尚未在当前查看范围内上报位置时，可先了解：待其上报后，您可在此「轨迹地图」卡片内查看移动轨迹；地图展开后点击右下角全屏按钮，即可全屏查看路线。",
+          "contentHasList": "此处展示该被监护人在当前查看范围内的移动轨迹；地图展开后，可点击右下角全屏按钮全屏查看。"
+        },
+        {
+          "id": "cg_list_nav",
+          "page": "charge-detail",
+          "title": "监护指引 7/7",
+          "content": "被监护人尚未上报时，下方列表会暂时为空；待其上报后，这里会展示历史记录，您可以点击任一条记录跳转地图导航。",
+          "contentHasList": "此处为该被监护人的历史上报记录，点击记录即可跳转地图导航。"
+        }
+      ]
+    }
+  }
+]

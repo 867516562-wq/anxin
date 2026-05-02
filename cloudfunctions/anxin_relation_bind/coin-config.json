@@ -1,0 +1,64 @@
+{
+  "CHECKIN_DAILY_AMOUNT": 5,
+  "AD_REWARD_PER_VIDEO_AMOUNT": 10,
+  "WELCOME_BONUS_AMOUNT": 0,
+  "TRANSACTION_HISTORY_MONTHS": 3,
+  "TRANSACTION_PAGE_SIZE": 10,
+  "TRACK_EXCHANGE_VALID_HOURS": 1,
+  "EXCHANGE_ITEMS": [
+    {
+      "id": "temp_trajectory_7d",
+      "name": "查看7天轨迹（1小时内有效）",
+      "cost": 15,
+      "enabled": true
+    },
+    {
+      "id": "temp_trajectory_14d",
+      "name": "查看14天轨迹（1小时内有效）",
+      "cost": 25,
+      "enabled": true
+    },
+    {
+      "id": "temp_trajectory_30d",
+      "name": "查看最近30天轨迹（1小时内有效）",
+      "cost": 40,
+      "enabled": true
+    },
+    {
+      "id": "add_charge_slot_once",
+      "name": "新增1个被监护人名额",
+      "cost": 100,
+      "enabled": true
+    },
+    {
+      "id": "point_nav_1h",
+      "name": "地图导航能力（1小时）",
+      "cost": 20,
+      "enabled": true
+    },
+    {
+      "id": "member_short_1h",
+      "name": "短期会员（1小时）",
+      "cost": 50,
+      "enabled": true
+    },
+    {
+      "id": "member_short_1d",
+      "name": "短期会员（1天）",
+      "cost": 150,
+      "enabled": true
+    },
+    {
+      "id": "member_short_7d",
+      "name": "短期会员（7天）",
+      "cost": 500,
+      "enabled": true
+    },
+    {
+      "id": "member_short_30d",
+      "name": "短期会员（30天）",
+      "cost": 1000,
+      "enabled": true
+    }
+  ]
+}
